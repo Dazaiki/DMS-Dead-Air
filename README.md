@@ -18,7 +18,7 @@ Combat Extended is supported but not required.
 
 ## Bugs
 
-Open an issue here or leave a comment on the Workshop page. Say what happened and add your log.
+Open an issue here or post in the [bug reports thread](https://steamcommunity.com/workshop/filedetails/discussion/3862085488/743820933935108620/) on Steam. Say what happened and add your log.
 
 ## Addons, patches and translations
 
