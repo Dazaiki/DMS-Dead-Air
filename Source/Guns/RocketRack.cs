@@ -77,19 +77,16 @@ public class CompRocketRack : CompTurretGun
         yield return fire;
     }
 
-    private void PickTarget()
-    {
-        Find.Targeter.BeginTargeting(
-            targetParams: AttackVerb.verbProps.targetParams,
-            action: target => AttackVerb.TryStartCastOn(target, nonInterruptingSelfCast: true),
-            highlightAction: target =>
+    private void PickTarget() => Find.Targeter.BeginTargeting(
+        targetParams: AttackVerb.verbProps.targetParams,
+        action: target => AttackVerb.TryStartCastOn(target, nonInterruptingSelfCast: true),
+        highlightAction: target =>
+        {
+            AttackVerb.verbProps.DrawRadiusRing(parent.Position, AttackVerb);
+            if (target.IsValid)
             {
-                AttackVerb.verbProps.DrawRadiusRing(parent.Position, AttackVerb);
-                if (target.IsValid)
-                {
-                    GenDraw.DrawTargetHighlight(target);
-                }
-            },
-            targetValidator: target => AttackVerb.CanHitTarget(target));
-    }
+                GenDraw.DrawTargetHighlight(target);
+            }
+        },
+        targetValidator: target => AttackVerb.CanHitTarget(target));
 }

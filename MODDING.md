@@ -53,20 +53,23 @@ Keyed texts are in `Languages/English/Keyed/DeadAir.xml`. Everything else is in 
 
 | File | What it does |
 |---|---|
-| `JamField.cs` | who is jammed, how strongly, and what happens to pawns |
-| `KnockOuts.cs` | turrets that are dead for a while, and the overload |
-| `JamPatches.cs` | what jammed turrets and comms consoles do differently |
+| **`Jamming/`** | |
+| `JamField.cs` | all jamming on a map: who is jammed, how strongly, and what happens to pawns |
+| `Electronics.cs` | what there is in a thing to jam: machines, implants, automatic turrets |
+| `KnockOuts.cs`, `Countdown.cs` | turrets that are dead for a while, and the overload |
+| `Turrets.cs`, `Comms.cs` | what jammed turrets and comms consoles do differently |
 | `JamDefs.cs` | the rules def and `JamResponse` |
-| `JamBolt.cs` | the jammer rifle's bolt and its pulse |
-| `CicadaJammer.cs` | the Cicada's disc and its switch |
-| `Attack.cs` | what an attack is: its def, warning, strike, interruption |
-| `AttackComp.cs` | which attack comes next, and the player's buttons |
-| `Attack_*.cs` | the Cicada's attacks |
-| `SignalGhost.cs`, `WarningCircle.cs`, `StolenTurrets.cs` | what those attacks leave on the map |
-| `FadeByClock.cs` | a hediff comp: severity runs out in a fixed time, whatever else heals it |
+| `CicadaJammer.cs`, `Interference.cs`, `JamBolt.cs` | what jams: the Cicada's disc, the condition before the boss, the jammer rifle |
+| **`Attacks/`** | |
+| `AttackDef.cs`, `Attack.cs` | what an attack is: its def, warning, strike, interruption |
+| `CompAttacks.cs` | which attack comes next, and the player's buttons |
+| `Dash.cs`, `Storm.cs`, `Pulses.cs`, `Hijack.cs`, `Ghosts.cs` | the Cicada's attacks, each with what it leaves on the map |
+| `WarningCircle.cs`, `FadeByClock.cs` | the circles; a hediff comp: severity runs out in a fixed time, whatever else heals it |
+| **`Guns/`** | |
 | `RocketAim.cs` | an enemy's mounted guns go for machines first, and shoot a way in when nobody is in sight |
-| `Interference.cs` | the game condition before the boss |
-| `Awakening.cs` | the warnings and the first arrival |
 | `RocketRack.cs` | the Twin Verdict's rockets |
-| `DeadAirMod.cs` | startup |
-| `SourceCE/` | with Combat Extended: how the homing rockets steer, and splinters for the storm |
+| `MountedGunFlash.cs` | tells the mod Muzzle Flash where a gun on the largest mechs is |
+| **The rest** | |
+| `Awakening.cs` | the warnings and the first arrival |
+| `PawnQuestions.cs`, `Mod.cs` | what several of these ask about a pawn; startup |
+| `SourceCE/` | with Combat Extended: how the homing rockets steer, splinters for the storm, the rifle's pulse |

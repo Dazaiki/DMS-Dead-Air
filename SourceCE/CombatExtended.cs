@@ -4,6 +4,22 @@ using Verse;
 
 namespace DeadAir.CE;
 
+/// <summary>The jammer rifle's pulse for a Combat Extended projectile, which keeps its launcher somewhere else.</summary>
+public class CompJamPulseCE : CompJamPulse
+{
+    protected override Thing Launcher => ((ProjectileCE)parent).launcher;
+}
+
+/// <summary>Combat Extended fragments for a vanilla projectile, thrown where it ends.</summary>
+public class CompStormFragments : CompFragments
+{
+    public override void PostDestroy(DestroyMode mode, Map previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        Throw(parent.Position.ToVector3Shifted(), previousMap, (parent as Projectile)?.Launcher);
+    }
+}
+
 /// <summary>How sharply a homing rocket turns, in radians per tick. Goes on the projectile.</summary>
 public class RocketGuidance : DefModExtension
 {

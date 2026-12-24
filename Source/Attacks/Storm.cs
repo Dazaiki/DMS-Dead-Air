@@ -18,31 +18,26 @@ public class Attack_Storm : Attack
     /// <summary>The enemy with the most others round it.</summary>
     public override LocalTargetInfo FindTarget()
     {
-        List<Thing> enemies = Enemies(def.range).Where(enemy => CanLand(enemy.Position)).ToList();
-        if (enemies.Count == 0)
-        {
-            return LocalTargetInfo.Invalid;
-        }
-
-        return enemies.MaxBy(enemy => enemies.Count(other => other.Position.InHorDistOf(enemy.Position, def.radius)));
+        List<Thing> enemies = Enemies(def.range);
+        enemies.RemoveAll(enemy => !CanLand(enemy.Position));
+        return enemies.Count == 0
+            ? LocalTargetInfo.Invalid
+            : enemies.MaxBy(enemy => enemies.Count(other => other.Position.InHorDistOf(enemy.Position, def.radius)));
     }
 
-    public override bool CanTarget(LocalTargetInfo target)
-    {
-        return base.CanTarget(target) && CanLand(target.Cell);
-    }
+    public override bool CanTarget(LocalTargetInfo target) => base.CanTarget(target) && CanLand(target.Cell);
+
+    private bool CanLand(IntVec3 cell) => cell.GetRoof(Map) is not { isThickRoof: true } && Sees(cell);
 
     protected override void Prepare(LocalTargetInfo target)
     {
+        ProjectileProperties rocket = def.thing.projectile;
         cells = GenRadial.RadialCellsAround(target.Cell, def.radius, useCenter: true)
-            .Where(cell => cell.InBounds(Map) && CanLand(cell))
-            .InRandomOrder()
-            .Take(def.count)
-            .ToList();
+            .Where(cell => cell.InBounds(Map) && CanLand(cell)).InRandomOrder().Take(def.count).ToList();
         for (int i = 0; i < cells.Count; i++)
         {
-            float flight = cells[i].DistanceTo(Pawn.Position) / def.thing.projectile.SpeedTilesPerTick;
-            Mark(cells[i].ToVector3Shifted(), def.thing.projectile.explosionRadius, WarningTicks + i * TicksBetweenRockets + (int)flight);
+            int flight = (int)(cells[i].DistanceTo(Pawn.Position) / rocket.SpeedTilesPerTick);
+            Mark(cells[i].ToVector3Shifted(), rocket.explosionRadius, WarningTicks + i * TicksBetweenRockets + flight);
         }
     }
 
@@ -58,11 +53,6 @@ public class Attack_Storm : Attack
         rocket.Launch(Pawn, Pawn.DrawPos, cell, cell, ProjectileHitFlags.None);
         FleckMaker.ThrowSmoke(Pawn.DrawPos, Map, 1.5f);
         FleckMaker.ThrowFireGlow(Pawn.DrawPos, Map, 1f);
-    }
-
-    private bool CanLand(IntVec3 cell)
-    {
-        return cell.GetRoof(Map) is not { isThickRoof: true } && Sees(cell);
     }
 
     public override void ExposeData()

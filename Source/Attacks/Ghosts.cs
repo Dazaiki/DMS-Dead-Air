@@ -10,6 +10,25 @@ using Verse.AI;
 
 namespace DeadAir;
 
+/// <summary>False echoes of the boss, for everyone to waste their shots on.</summary>
+public class Attack_Ghosts : Attack
+{
+    public override LocalTargetInfo FindTarget() => Enemies(def.range).FirstOrDefault();
+
+    protected override void Strike(int tick)
+    {
+        for (int i = 0; i < def.count; i++)
+        {
+            SignalGhost.Spawn(def.thing, Pawn, EffectTicks);
+        }
+
+        foreach (Thing turret in Enemies(def.range).Where(Electronics.IsAutomaticTurret))
+        {
+            Turrets.AimAnew((Building_Turret)turret, notAt: Pawn);
+        }
+    }
+}
+
 /// <summary>
 /// A flickering false echo. Everyone takes it for the real thing, and one hit ends it.
 /// A Building only because the game gives nothing else but pawns a faction.
@@ -30,8 +49,7 @@ public class SignalGhost : Building, IAttackTarget
         var ghost = (SignalGhost)ThingMaker.MakeThing(def);
         ghost.SetFactionDirect(origin.Faction);
         ghost.source = origin;
-        ghost.endTick = Find.TickManager.TicksGame + ticks;
-        ghost.from = origin.DrawPos;
+        ghost.endTick = GenTicks.TicksGame + ticks;
         GenSpawn.Spawn(ghost, origin.Position, origin.Map);
         ghost.Glide();
     }
@@ -39,9 +57,9 @@ public class SignalGhost : Building, IAttackTarget
     /// <summary>An echo of this thing that the turret could shoot at instead. Null if there is none.</summary>
     public static Thing EchoOf(Thing real, Building_Turret turret)
     {
-        return real.Map.listerThings.GetThingsOfType<SignalGhost>()
-            .Where(ghost => ghost.source == real && turret.AttackVerb.CanHitTarget(ghost))
-            .RandomElementWithFallback();
+        // Turrets ask this whenever they pick a target, so only among targets, not among everything on the map
+        List<Thing> targets = real.Map.listerThings.ThingsInGroup(ThingRequestGroup.AttackTarget);
+        return targets.Where(thing => thing is SignalGhost ghost && ghost.source == real && turret.AttackVerb.CanHitTarget(ghost)).RandomElementWithFallback();
     }
 
     // ---------- A target ----------
@@ -53,10 +71,7 @@ public class SignalGhost : Building, IAttackTarget
     public float TargetPriorityFactor => 1f;
 
     /// <summary>Everyone shoots at it, but it is no danger when the game asks in general (null).</summary>
-    public bool ThreatDisabled(IAttackTargetSearcher disabledFor)
-    {
-        return disabledFor == null;
-    }
+    public bool ThreatDisabled(IAttackTargetSearcher disabledFor) => disabledFor == null;
 
     public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
     {
@@ -76,18 +91,16 @@ public class SignalGhost : Building, IAttackTarget
 
     // ---------- Moving and looks ----------
 
-    public override Vector3 DrawPos =>
-        Vector3.Lerp(from, base.DrawPos, (Find.TickManager.TicksGame - moveTick) / (float)GlideTicks);
+    public override Vector3 DrawPos => Vector3.Lerp(from, base.DrawPos, (GenTicks.TicksGame - moveTick) / (float)GlideTicks);
 
     protected override void Tick()
     {
         base.Tick();
-        int now = Find.TickManager.TicksGame;
-        if (now >= endTick)
+        if (GenTicks.TicksGame >= endTick)
         {
             Vanish();
         }
-        else if (now >= moveTick + GlideTicks && this.IsHashIntervalTick(90))
+        else if (GenTicks.TicksGame >= moveTick + GlideTicks && this.IsHashIntervalTick(90))
         {
             Glide();
         }
@@ -97,9 +110,7 @@ public class SignalGhost : Building, IAttackTarget
     {
         Map map = Map;
         Thing watcher = map.attackTargetsCache.TargetsHostileToFaction(Faction)
-            .Select(target => target.Thing)
-            .Where(thing => thing.Position.InHorDistOf(Position, WatchedFrom))
-            .RandomElementWithFallback();
+            .Select(target => target.Thing).Where(thing => thing.Position.InHorDistOf(Position, WatchedFrom)).RandomElementWithFallback();
 
         // In front of someone if possible: nobody shoots at a ghost behind a wall
         if (watcher != null && FindCell(cell => GenSight.LineOfSight(watcher.Position, cell, map, skipFirstCell: true), out IntVec3 next)
@@ -108,7 +119,7 @@ public class SignalGhost : Building, IAttackTarget
             from = DrawPos;
             Rotation = Rot4.FromAngleFlat((next - Position).AngleFlat);
             Position = next;
-            moveTick = Find.TickManager.TicksGame;
+            moveTick = GenTicks.TicksGame;
         }
     }
 
@@ -121,7 +132,7 @@ public class SignalGhost : Building, IAttackTarget
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
         // Gone for a moment, and never quite in place
-        int flicker = Gen.HashCombineInt(thingIDNumber, Find.TickManager.TicksGame / 5) & 7;
+        int flicker = Gen.HashCombineInt(thingIDNumber, GenTicks.TicksGame / 5) & 7;
         if (flicker != 0)
         {
             drawLoc.x += (flicker - 4) * 0.03f;
@@ -143,15 +154,11 @@ public class SignalGhost : Building, IAttackTarget
 [HarmonyPatch]
 public static class Patch_TurretFooled
 {
-    public static IEnumerable<MethodBase> TargetMethods()
-    {
-        return TurretClasses.Method("TryFindNewTarget");
-    }
+    public static IEnumerable<MethodBase> TargetMethods() => Turrets.Methods("TryFindNewTarget");
 
     public static void Postfix(Building_Turret __instance, ref LocalTargetInfo __result)
     {
-        if (__result.Thing is { } real && __instance.GetComp<CompMannable>() == null
-            && SignalGhost.EchoOf(real, __instance) is { } echo)
+        if (__result.Thing is { } real && Electronics.IsAutomaticTurret(__instance) && SignalGhost.EchoOf(real, __instance) is { } echo)
         {
             __result = echo;
         }

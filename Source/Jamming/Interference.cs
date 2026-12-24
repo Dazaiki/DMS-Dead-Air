@@ -15,8 +15,5 @@ public class GameCondition_Interference : GameCondition, IJamSource
 {
     public float Strength => def.GetModExtension<InterferenceExtension>().strength;
 
-    public bool Jams(Thing thing)
-    {
-        return thing.Faction == Faction.OfPlayer;
-    }
+    public bool Jams(Thing thing) => thing.Faction == Faction.OfPlayer;
 }

@@ -8,10 +8,7 @@ public class HediffCompProperties_FadeByClock : HediffCompProperties
 {
     public float days = 1f;
 
-    public HediffCompProperties_FadeByClock()
-    {
-        compClass = typeof(HediffComp_FadeByClock);
-    }
+    public HediffCompProperties_FadeByClock() => compClass = typeof(HediffComp_FadeByClock);
 }
 
 /// <summary>
@@ -25,13 +22,9 @@ public class HediffComp_FadeByClock : HediffComp
 
     private int startTick;
 
-    private float Due =>
-        1f - (Find.TickManager.TicksGame - startTick) / (((HediffCompProperties_FadeByClock)props).days * GenDate.TicksPerDay);
+    private float Due => 1f - (GenTicks.TicksGame - startTick) / (((HediffCompProperties_FadeByClock)props).days * GenDate.TicksPerDay);
 
-    public override void CompPostMake()
-    {
-        startTick = Find.TickManager.TicksGame;
-    }
+    public override void CompPostMake() => startTick = GenTicks.TicksGame;
 
     public override void CompPostTickInterval(ref float severityAdjustment, int delta)
     {
@@ -49,8 +42,5 @@ public class HediffComp_FadeByClock : HediffComp
         severityAdjustment += change;
     }
 
-    public override void CompExposeData()
-    {
-        Scribe_Values.Look(ref startTick, "startTick");
-    }
+    public override void CompExposeData() => Scribe_Values.Look(ref startTick, "startTick");
 }

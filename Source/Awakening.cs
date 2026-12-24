@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using LudeonTK;
 using RimWorld;
 using Verse;
@@ -49,6 +48,15 @@ public class AwakeningWarning
     public GameConditionDef condition;
     public float conditionHours;
     public float daysUntilNext;
+
+    public void Give(Map map)
+    {
+        Find.LetterStack.ReceiveLetter(letterLabel, letterText, letterDef ?? LetterDefOf.NeutralEvent);
+        if (condition != null)
+        {
+            map.gameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(condition, (int)(conditionHours * GenDate.TicksPerHour)));
+        }
+    }
 }
 
 /// <summary>How far one <see cref="AwakeningDef"/> has come in this game.</summary>
@@ -68,29 +76,26 @@ public class Awakening : IExposable
             return;
         }
 
-        if (!started)
+        if (started)
         {
-            if (def.research.IsFinished)
+            if (GenTicks.TicksGame >= nextTick && Find.AnyPlayerHomeMap is { } map)
             {
-                started = true;
-                Wait(def.daysAfterResearch.RandomInRange);
+                PlayNext(map);
             }
         }
-        else if (Find.TickManager.TicksGame >= nextTick && Find.AnyPlayerHomeMap is { } map)
+        else if (def.research.IsFinished)
         {
-            PlayNext(map);
+            Wait(def.daysAfterResearch.RandomInRange);
         }
     }
 
     /// <summary>The next warning, or the boss when there are none left.</summary>
-    public void PlayNext(Map map)
+    private void PlayNext(Map map)
     {
-        started = true;
         if (warningsGiven < def.warnings.Count)
         {
-            AwakeningWarning warning = def.warnings[warningsGiven];
-            warningsGiven++;
-            Give(warning, map);
+            AwakeningWarning warning = def.warnings[warningsGiven++];
+            warning.Give(map);
             Wait(warning.daysUntilNext);
         }
         // Refused while another boss is on its way or was called in the last two days: stays due, and is tried again
@@ -113,19 +118,10 @@ public class Awakening : IExposable
         PlayNext(map);
     }
 
-    private static void Give(AwakeningWarning warning, Map map)
-    {
-        Find.LetterStack.ReceiveLetter(warning.letterLabel, warning.letterText, warning.letterDef ?? LetterDefOf.NeutralEvent);
-        if (warning.condition != null)
-        {
-            int ticks = (int)(warning.conditionHours * GenDate.TicksPerHour);
-            map.gameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(warning.condition, ticks));
-        }
-    }
-
     private void Wait(float days)
     {
-        nextTick = Find.TickManager.TicksGame + (int)(days * GenDate.TicksPerDay);
+        started = true;
+        nextTick = GenTicks.TicksGame + (int)(days * GenDate.TicksPerDay);
     }
 
     public void ExposeData()
@@ -141,11 +137,12 @@ public class Awakening : IExposable
 /// <summary>Runs every <see cref="AwakeningDef"/> there is.</summary>
 public class AwakeningTracker : GameComponent
 {
-    private const int CheckInterval = 250;
+    private const int Interval = 250;
 
     private List<Awakening> awakenings = new();
 
-    public AwakeningTracker(Game game)
+    /// <summary>The game makes it with this argument.</summary>
+    public AwakeningTracker(Game _)
     {
     }
 
@@ -155,7 +152,7 @@ public class AwakeningTracker : GameComponent
         awakenings.RemoveAll(awakening => awakening?.def == null);
         foreach (AwakeningDef def in DefDatabase<AwakeningDef>.AllDefs)
         {
-            if (!awakenings.Any(awakening => awakening.def == def))
+            if (!awakenings.Exists(awakening => awakening.def == def))
             {
                 awakenings.Add(new Awakening { def = def });
             }
@@ -164,12 +161,9 @@ public class AwakeningTracker : GameComponent
 
     public override void GameComponentTick()
     {
-        if (Find.TickManager.TicksGame % CheckInterval == 0)
+        if (GenTicks.TicksGame % Interval == 0)
         {
-            foreach (Awakening awakening in awakenings)
-            {
-                awakening.Tick();
-            }
+            awakenings.ForEach(awakening => awakening.Tick());
         }
     }
 
@@ -180,11 +174,6 @@ public class AwakeningTracker : GameComponent
     }
 
     [DebugAction("Dead Air", "Next boss warning", allowedGameStates = AllowedGameStates.PlayingOnMap)]
-    private static void PlayNext()
-    {
-        foreach (Awakening awakening in Current.Game.GetComponent<AwakeningTracker>().awakenings)
-        {
-            awakening.DebugPlayNext(Find.CurrentMap);
-        }
-    }
+    private static void PlayNext() =>
+        Current.Game.GetComponent<AwakeningTracker>().awakenings.ForEach(awakening => awakening.DebugPlayNext(Find.CurrentMap));
 }

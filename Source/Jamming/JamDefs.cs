@@ -38,11 +38,6 @@ public class JamResponse : DefModExtension
 
     public override IEnumerable<string> ConfigErrors()
     {
-        foreach (string error in base.ConfigErrors())
-        {
-            yield return error;
-        }
-
         if (hediff != null && !hediff.HasComp(typeof(HediffComp_Disappears)))
         {
             yield return $"{hediff.defName} needs HediffCompProperties_Disappears, or the jamming never ends";

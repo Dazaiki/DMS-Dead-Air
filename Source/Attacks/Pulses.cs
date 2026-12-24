@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -8,17 +7,14 @@ namespace DeadAir;
 /// <summary>What the two pulses share: a circle round the pawn, and a shockwave.</summary>
 public abstract class Attack_Pulse : Attack
 {
-    protected override void Prepare(LocalTargetInfo target)
-    {
-        Mark(Pawn, def.radius, WarningTicks);
-    }
+    protected override void Prepare(LocalTargetInfo target) => Mark(Pawn, def.radius, WarningTicks);
 
     protected override void Strike(int tick)
     {
         FleckMaker.Static(Pawn.DrawPos, Map, DeadAirDefOf.ShockwaveFast, 4f);
         FleckMaker.ThrowLightningGlow(Pawn.DrawPos, Map, 6f);
         Find.CameraDriver.shaker.DoShake(1f);
-        Hit(Map.GetComponent<KnockOuts>());
+        Hit(MapPart<KnockOuts>.Of(Map));
     }
 
     protected abstract void Hit(KnockOuts knockOuts);
@@ -29,18 +25,11 @@ public class Attack_Overload : Attack_Pulse
 {
     private const int WorthIt = 2;
 
-    public override LocalTargetInfo FindTarget()
-    {
-        return Enemies(def.radius).Count(KnockOuts.CanBeOverloaded) >= WorthIt ? Pawn : LocalTargetInfo.Invalid;
-    }
+    public override LocalTargetInfo FindTarget() =>
+        Enemies(def.radius).Count(KnockOuts.CanBeOverloaded) >= WorthIt ? Pawn : LocalTargetInfo.Invalid;
 
-    protected override void Hit(KnockOuts knockOuts)
-    {
-        foreach (Thing enemy in Enemies(def.radius))
-        {
-            knockOuts.Overload(enemy, EffectTicks, Pawn);
-        }
-    }
+    protected override void Hit(KnockOuts knockOuts) =>
+        Enemies(def.radius).ForEach(enemy => knockOuts.Overload(enemy, EffectTicks, Pawn));
 }
 
 /// <summary>
@@ -54,10 +43,7 @@ public class Attack_Howl : Attack_Pulse
 
     public override bool Ready => used < Due;
 
-    public override LocalTargetInfo FindTarget()
-    {
-        return Pawn;
-    }
+    public override LocalTargetInfo FindTarget() => Pawn;
 
     protected override void Prepare(LocalTargetInfo target)
     {
@@ -67,30 +53,32 @@ public class Attack_Howl : Attack_Pulse
 
     protected override void Hit(KnockOuts knockOuts)
     {
-        List<Thing> reached = GenRadial.RadialDistinctThingsAround(Pawn.Position, Map, def.radius, useCenter: true)
-            .Where(thing => thing != Pawn)
-            .ToList();
-        foreach (Thing thing in reached)
+        foreach (Thing thing in GenRadial.RadialDistinctThingsAround(Pawn.Position, Map, def.radius, useCenter: true).ToList())
         {
             if (thing is Building_Turret)
             {
                 knockOuts.ShutDown(thing, EffectTicks);
             }
-            else if (thing is Pawn { Dead: false } pawn)
+            else if (thing is Pawn { Dead: false } pawn && pawn != Pawn)
             {
                 pawn.stances.stunner.StunFor(EffectTicks, Pawn);
                 if (pawn.RaceProps.IsFlesh)
                 {
-                    // A second one starts the ringing over
-                    if (pawn.health.hediffSet.TryGetHediff(def.hediff, out Hediff ringing))
-                    {
-                        pawn.health.RemoveHediff(ringing);
-                    }
-
-                    pawn.health.AddHediff(def.hediff);
+                    Deafen(pawn);
                 }
             }
         }
+    }
+
+    /// <summary>A second time starts the ringing over.</summary>
+    private void Deafen(Pawn pawn)
+    {
+        if (pawn.health.hediffSet.TryGetHediff(def.hediff, out Hediff ringing))
+        {
+            pawn.health.RemoveHediff(ringing);
+        }
+
+        pawn.health.AddHediff(def.hediff);
     }
 
     public override void ExposeData()

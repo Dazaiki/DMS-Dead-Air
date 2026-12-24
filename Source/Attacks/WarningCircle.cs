@@ -12,23 +12,32 @@ public class WarningCircle : Thing
     private int startTick;
     private int endTick;
 
+    public override Vector3 DrawPos => center;
+
     public static WarningCircle Spawn(Vector3 center, Map map, float radius, int ticks, bool hostile)
     {
         var circle = (WarningCircle)ThingMaker.MakeThing(DeadAirDefOf.DMSDA_WarningCircle);
         circle.center = center;
         circle.radius = radius;
         circle.hostile = hostile;
-        circle.startTick = Find.TickManager.TicksGame;
+        circle.startTick = GenTicks.TicksGame;
         circle.endTick = circle.startTick + Mathf.Max(1, ticks);
         GenSpawn.Spawn(circle, center.ToIntVec3(), map);
         return circle;
     }
 
-    public override Vector3 DrawPos => center;
+    /// <summary>Takes one away before its time. Also right for one that is gone already.</summary>
+    public static void Clear(WarningCircle circle)
+    {
+        if (circle is { Destroyed: false })
+        {
+            circle.Destroy();
+        }
+    }
 
     protected override void Tick()
     {
-        if (Find.TickManager.TicksGame >= endTick)
+        if (GenTicks.TicksGame >= endTick)
         {
             Destroy();
         }
@@ -37,10 +46,8 @@ public class WarningCircle : Thing
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
         SimpleColor color = hostile ? SimpleColor.Red : SimpleColor.White;
-        Vector3 middle = center;
-        middle.y = AltitudeLayer.MetaOverlays.AltitudeFor();
-        float left = Mathf.InverseLerp(endTick, startTick, Find.TickManager.TicksGame);
-
+        Vector3 middle = center.WithY(AltitudeLayer.MetaOverlays.AltitudeFor());
+        float left = Mathf.InverseLerp(endTick, startTick, GenTicks.TicksGame);
         GenDraw.DrawCircleOutline(middle, radius, color);
         GenDraw.DrawCircleOutline(middle, Mathf.Max(0.1f, radius * left), color);
     }

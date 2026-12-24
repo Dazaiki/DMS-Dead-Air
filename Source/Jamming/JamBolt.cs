@@ -20,15 +20,7 @@ public class JamPulseExtension : DefModExtension
 /// <summary>The bolt itself hurts machines only.</summary>
 public class DamageWorker_JamBolt : DamageWorker_AddInjury
 {
-    public override DamageResult Apply(DamageInfo dinfo, Thing thing)
-    {
-        return IsLiving(thing) ? new DamageResult() : base.Apply(dinfo, thing);
-    }
-
-    public static bool IsLiving(Thing thing)
-    {
-        return thing is Pawn pawn && JamField.MachineHediff(pawn) == null;
-    }
+    public override DamageResult Apply(DamageInfo dinfo, Thing thing) => Electronics.IsLiving(thing) ? new DamageResult() : base.Apply(dinfo, thing);
 }
 
 /// <summary>
@@ -53,14 +45,12 @@ public class CompJamPulse : ThingComp
         pulse.effecter?.Spawn(center, map).Cleanup();
 
         // A list first: what EMP does can change the map
-        List<Thing> reached = GenRadial.RadialDistinctThingsAround(center, map, pulse.radius, useCenter: true)
-            .Where(thing => thing is Pawn or Building)
-            .ToList();
+        List<Thing> reached = GenRadial.RadialDistinctThingsAround(center, map, pulse.radius, useCenter: true).Where(thing => thing is Pawn or Building).ToList();
         var emp = new DamageInfo(DamageDefOf.EMP, pulse.empDamage, instigator: Launcher);
         BreakShields(center, map, pulse.radius, emp, reached);
         foreach (Thing thing in reached.Where(thing => !thing.Destroyed))
         {
-            if (DamageWorker_JamBolt.IsLiving(thing))
+            if (Electronics.IsLiving(thing))
             {
                 // Combat Extended's EMP burns the living, so only the shields they wear get it
                 ((Pawn)thing).apparel?.WornApparel.ToList().ForEach(worn => worn.CheckPreAbsorbDamage(emp));
@@ -71,7 +61,7 @@ public class CompJamPulse : ThingComp
             }
         }
 
-        map.GetComponent<JamField>().Hit(reached.Where(thing => thing.Spawned).ToHashSet(), pulse.jamTicks);
+        MapPart<JamField>.Of(map).Hit(reached.Where(thing => thing.Spawned).ToList(), pulse.jamTicks);
     }
 
     /// <summary>A shield stops the bolt at its edge, out of reach of whoever carries it. The shield itself is in reach.</summary>
@@ -86,27 +76,5 @@ public class CompJamPulse : ThingComp
                 shield.PostPreApplyDamage(ref own, out _);
             }
         }
-    }
-}
-
-/// <summary>Jams a few things until its time is up.</summary>
-public class BoltJam : IJamSource
-{
-    private readonly HashSet<Thing> targets;
-    private readonly int untilTick;
-
-    public BoltJam(HashSet<Thing> targets, int untilTick)
-    {
-        this.targets = targets;
-        this.untilTick = untilTick;
-    }
-
-    public bool Expired => Find.TickManager.TicksGame >= untilTick;
-
-    public float Strength => 1f;
-
-    public bool Jams(Thing thing)
-    {
-        return !Expired && targets.Contains(thing);
     }
 }

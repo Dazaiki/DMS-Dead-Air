@@ -13,10 +13,7 @@ public class CompProperties_CicadaJammer : CompProperties_Jammer
     public float energyPerHour = 8f;
     public float minEnergyPercent = 0.1f;
 
-    public CompProperties_CicadaJammer()
-    {
-        compClass = typeof(CompCicadaJammer);
-    }
+    public CompProperties_CicadaJammer() => compClass = typeof(CompCicadaJammer);
 }
 
 /// <summary>
@@ -35,33 +32,28 @@ public class CompCicadaJammer : CompJammer, IJamSource
 
     private Need_MechEnergy Energy => Pawn.needs?.energy;
 
-    private bool OwnedByPlayer => Pawn.Faction == Faction.OfPlayer;
-
     private bool HasEnergy => Energy == null || Energy.CurLevelPercentage > Props.minEnergyPercent;
 
-    // ---------- Jamming ----------
+    private bool OwnedByPlayer => Pawn.Faction == Faction.OfPlayer;
 
-    public override bool Active => Pawn.CanAct() && (switchedOn || !OwnedByPlayer);
+    public override bool Active => (switchedOn || !OwnedByPlayer) && Pawn.CanAct();
 
     public override bool ActiveForSeeker => Active;
 
     public float Strength => Props.strength;
 
-    public bool Jams(Thing thing)
-    {
-        return Active && thing.HostileTo(Pawn);
-    }
+    public bool Jams(Thing thing) => Active && thing.HostileTo(Pawn);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        parent.Map.GetComponent<JamField>().Add(this);
+        MapPart<JamField>.Of(parent.Map).Add(this);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
-        map.GetComponent<JamField>().Remove(this);
+        MapPart<JamField>.Of(map).Remove(this);
     }
 
     // ---------- The player's switch ----------
@@ -74,15 +66,12 @@ public class CompCicadaJammer : CompJammer, IJamSource
             return;
         }
 
-        if (Energy != null)
+        if (Energy is { } energy)
         {
-            Energy.CurLevel -= Props.energyPerHour * DrainInterval / GenDate.TicksPerHour;
+            energy.CurLevel -= Props.energyPerHour * DrainInterval / GenDate.TicksPerHour;
         }
 
-        if (!HasEnergy)
-        {
-            switchedOn = false;
-        }
+        switchedOn = HasEnergy;
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -100,9 +89,7 @@ public class CompCicadaJammer : CompJammer, IJamSource
         var toggle = new Command_Toggle
         {
             defaultLabel = "DMSDA_Jamming".Translate(),
-            defaultDesc = "DMSDA_JammingDesc".Translate(
-                Props.energyPerHour.ToString("0.#"),
-                Props.minEnergyPercent.ToStringPercent()),
+            defaultDesc = "DMSDA_JammingDesc".Translate(Props.energyPerHour.ToString("0.#"), Props.minEnergyPercent.ToStringPercent()),
             icon = parent.def.uiIcon,
             isActive = () => switchedOn,
             toggleAction = () => switchedOn = !switchedOn,

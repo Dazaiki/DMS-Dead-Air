@@ -14,10 +14,7 @@ public class CompProperties_Attacks : CompProperties
 
     public float pauseSeconds = 1.5f;
 
-    public CompProperties_Attacks()
-    {
-        compClass = typeof(CompAttacks);
-    }
+    public CompProperties_Attacks() => compClass = typeof(CompAttacks);
 }
 
 /// <summary>Runs the special attacks of a mech, one at a time: by itself for an enemy, by button for the player.</summary>
@@ -32,25 +29,21 @@ public class CompAttacks : ThingComp
 
     private Pawn Pawn => (Pawn)parent;
 
-    private Attack Current => attacks.FirstOrDefault(attack => attack.Running);
+    private Attack Current => attacks.Find(static attack => attack.Running);
 
+    /// <summary>One attack for each in the def, in its order, also after the def changed. Runs again after every dash.</summary>
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
-        // Also takes in attacks that were added to the def since the game was saved. Runs again after every dash.
-        attacks.RemoveAll(attack => attack?.def == null || !Props.attacks.Contains(attack.def));
-        foreach (AttackDef def in Props.attacks.Where(def => attacks.All(attack => attack.def != def)))
-        {
-            var attack = (Attack)Activator.CreateInstance(def.attackClass);
-            attack.def = def;
-            attack.SetReadyIn(def.firstSeconds);
-            attacks.Add(attack);
-        }
+        attacks = Props.attacks.Distinct().Select(def => attacks.Find(attack => attack?.def == def) ?? New(def)).ToList();
+        attacks.ForEach(attack => attack.Pawn = Pawn);
+    }
 
-        attacks.SortBy(attack => Props.attacks.IndexOf(attack.def));
-        foreach (Attack attack in attacks)
-        {
-            attack.Pawn = Pawn;
-        }
+    private static Attack New(AttackDef def)
+    {
+        var attack = (Attack)Activator.CreateInstance(def.attackClass);
+        attack.def = def;
+        attack.SetReadyIn(def.firstSeconds);
+        return attack;
     }
 
     public override void CompTick()
@@ -62,19 +55,31 @@ public class CompAttacks : ThingComp
 
         if (Current is { } current)
         {
-            if (Pawn.Downed || (current.def.canBeInterrupted && !Pawn.CanAct()))
+            if (Pawn.Downed || current.def.canBeInterrupted && !Pawn.CanAct())
             {
                 current.Interrupt();
             }
             else
             {
                 current.Tick();
-                nextTick = Find.TickManager.TicksGame + Props.pauseSeconds.SecondsToTicks();
+                nextTick = GenTicks.TicksGame + Props.pauseSeconds.SecondsToTicks();
             }
         }
-        else if (parent.IsHashIntervalTick(ThinkInterval) && Find.TickManager.TicksGame >= nextTick)
+        else if (parent.IsHashIntervalTick(ThinkInterval) && GenTicks.TicksGame >= nextTick && Pawn.Faction != Faction.OfPlayer && Pawn.CanAct())
         {
             Think();
+        }
+    }
+
+    private void Think()
+    {
+        foreach (Attack attack in attacks)
+        {
+            if (attack.Ready && attack.FindTarget() is { IsValid: true } target)
+            {
+                attack.Begin(target);
+                return;
+            }
         }
     }
 
@@ -84,24 +89,6 @@ public class CompAttacks : ThingComp
         if (mode != DestroyMode.WillReplace)
         {
             Current?.Stop();
-        }
-    }
-
-    private void Think()
-    {
-        if (Pawn.Faction == Faction.OfPlayer || !Pawn.CanAct())
-        {
-            return;
-        }
-
-        foreach (Attack attack in attacks.Where(attack => attack.Ready))
-        {
-            LocalTargetInfo target = attack.FindTarget();
-            if (target.IsValid)
-            {
-                attack.Begin(target);
-                return;
-            }
         }
     }
 
@@ -118,44 +105,46 @@ public class CompAttacks : ThingComp
             current.Interrupt();
         }
 
-        Pawn.Map.GetComponent<StolenTurrets>().ReleaseFrom(Pawn);
+        MapPart<StolenTurrets>.Of(Pawn.Map).ReleaseFrom(Pawn);
     }
 
     // ---------- The player's buttons ----------
 
-    public override IEnumerable<Gizmo> CompGetGizmosExtra()
-    {
-        return Pawn.IsColonyMechPlayerControlled
-            ? attacks.Where(attack => attack.def.playerCanUse).Select(Button)
-            : Enumerable.Empty<Gizmo>();
-    }
+    public override IEnumerable<Gizmo> CompGetGizmosExtra() =>
+        Pawn.IsColonyMechPlayerControlled ? attacks.Where(attack => attack.def.playerCanUse).Select(Button) : Enumerable.Empty<Gizmo>();
 
     private Gizmo Button(Attack attack)
     {
         AttackDef def = attack.def;
-        Need_MechEnergy energy = Pawn.needs?.energy;
         var button = new Command_Action
         {
             defaultLabel = def.label,
-            defaultDesc = def.description + "\n\n" + "DMSDA_AttackCost".Translate(def.energyCost.ToString("0.#"), def.cooldownSeconds.ToString("0.#")),
+            defaultDesc = $"{def.description}\n\n{"DMSDA_AttackCost".Translate(def.energyCost.ToString("0.#"), def.cooldownSeconds.ToString("0.#"))}",
             icon = def.Icon,
             action = () => Order(attack),
         };
-
-        if (attack.CooldownTicksLeft > 0)
+        if (WhyNot(attack) is { } reason)
         {
-            button.Disable("DMSDA_Recharging".Translate(attack.CooldownTicksLeft.ToStringSecondsFromTicks()));
-        }
-        else if (energy != null && energy.CurLevel <= def.energyCost)
-        {
-            button.Disable("DMSDA_LowEnergy".Translate());
-        }
-        else if (Current != null || !Pawn.CanAct())
-        {
-            button.Disable("DMSDA_Busy".Translate());
+            button.Disable(reason);
         }
 
         return button;
+    }
+
+    /// <summary>Why the player cannot use it right now. Null if he can.</summary>
+    private string WhyNot(Attack attack)
+    {
+        if (attack.CooldownTicksLeft > 0)
+        {
+            return "DMSDA_Recharging".Translate(attack.CooldownTicksLeft.ToStringSecondsFromTicks());
+        }
+
+        if (Pawn.needs?.energy is { } energy && energy.CurLevel <= attack.def.energyCost)
+        {
+            return "DMSDA_LowEnergy".Translate();
+        }
+
+        return Current != null || !attack.Ready || !Pawn.CanAct() ? "DMSDA_Busy".Translate() : null;
     }
 
     private void Order(Attack attack)
@@ -183,8 +172,8 @@ public class CompAttacks : ThingComp
 
     private void Use(Attack attack, LocalTargetInfo target)
     {
-        // Things can have changed while the player was aiming
-        if (!Pawn.CanAct() || Current != null || !attack.Ready || !attack.CanTarget(target))
+        // Asked again: things can have changed while the player was aiming
+        if (WhyNot(attack) != null || !attack.CanTarget(target))
         {
             return;
         }

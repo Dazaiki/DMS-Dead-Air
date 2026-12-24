@@ -1,4 +1,5 @@
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -16,24 +17,24 @@ public class Attack_Dash : Attack
 
     public override LocalTargetInfo FindTarget()
     {
-        Thing enemy = GenClosest.ClosestThing_Global(Pawn.Position, Enemies(within: 80f));
-        if (enemy == null)
+        if (GenClosest.ClosestThing_Global(Pawn.Position, Enemies(within: 80f)) is not { } enemy)
         {
             return LocalTargetInfo.Invalid;
         }
 
-        // Best is a place from which it can see the enemy
         LocalTargetInfo blind = LocalTargetInfo.Invalid;
+        float now = Pawn.Position.DistanceTo(enemy.Position);
+        var ring = new IntRange(GenRadial.NumCellsInRadius(ShortestDash), GenRadial.NumCellsInRadius(def.range) - 1);
         for (int i = 0; i < Tries; i++)
         {
-            IntVec3 cell = Pawn.Position + GenRadial.RadialPattern[Rand.Range(GenRadial.NumCellsInRadius(ShortestDash), GenRadial.NumCellsInRadius(def.range))];
+            IntVec3 cell = Pawn.Position + GenRadial.RadialPattern[ring.RandomInRange];
             float distance = cell.DistanceTo(enemy.Position);
 
             // Too far away to reach the ring in one dash: any step closer is good
-            bool goodDistance = distance is >= Closest and <= Farthest
-                || distance > Farthest && distance < Pawn.Position.DistanceTo(enemy.Position) - ShortestDash / 2f;
+            bool goodDistance = distance is >= Closest and <= Farthest || distance > Farthest && distance < now - ShortestDash / 2f;
             if (goodDistance && CanTarget(cell) && !cell.Roofed(Map) && cell.GetFirstPawn(Map) == null)
             {
+                // Best is a place from which it can see the enemy
                 if (GenSight.LineOfSight(cell, enemy.Position, Map, skipFirstCell: true))
                 {
                     return cell;
@@ -46,15 +47,10 @@ public class Attack_Dash : Attack
         return blind;
     }
 
-    public override bool CanTarget(LocalTargetInfo target)
-    {
-        return base.CanTarget(target) && JumpUtility.ValidJumpTarget(Pawn, Map, target.Cell) && Sees(target.Cell);
-    }
+    public override bool CanTarget(LocalTargetInfo target) =>
+        base.CanTarget(target) && JumpUtility.ValidJumpTarget(Pawn, Map, target.Cell) && Sees(target.Cell);
 
-    protected override void Prepare(LocalTargetInfo target)
-    {
-        landing = target.Cell;
-    }
+    protected override void Prepare(LocalTargetInfo target) => landing = target.Cell;
 
     /// <summary>The pawn is off the map from here until it lands.</summary>
     protected override void Strike(int tick)
@@ -79,7 +75,7 @@ public class DashFlyer : PawnFlyer
     {
         if (this.IsHashIntervalTick(2))
         {
-            FleckMaker.ThrowDustPuffThick(DrawPos, Map, 2f, UnityEngine.Color.white);
+            FleckMaker.ThrowDustPuffThick(DrawPos, Map, 2f, Color.white);
             FleckMaker.ThrowFireGlow(DrawPos, Map, 1.2f);
         }
 
