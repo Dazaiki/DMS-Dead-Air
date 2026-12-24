@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ========== What jamming does, in numbers ========== -->
+  <DeadAir.JamRulesDef>
+    <defName>DMSDA_JamRules</defName>
+    <label>jamming</label>
+
+    <!-- Mechs feel all of it. Everyone else feels it through their implants: ten of them feel the full strength. -->
+    <mechHediff>DMSDA_JammedMech</mechHediff>
+    <implantHediff>DMSDA_JammedBionics</implantHediff>
+    <loadPerImplant>0.1</loadPerImplant>
+
+    <!-- Turrets, at full strength. Vanilla accuracy is a chance per cell of distance, so a few points are a lot.
+         Combat Extended's is a plain factor: CE/Patches/DeadAir_CE.xml changes these two. -->
+    <turretAccuracyFactor>1</turretAccuracyFactor>
+    <turretAccuracyOffset>-0.03</turretAccuracyOffset>
+
+    <!-- Pauses between bursts: twice as long, plus a second for turrets that hardly pause at all -->
+    <turretPauseFactor>2</turretPauseFactor>
+    <turretPauseSeconds>1</turretPauseSeconds>
+
+    <!-- Dead for 3 of every 10 seconds -->
+    <cutOutTicks>180</cutOutTicks>
+    <cutOutCycleTicks>600</cutOutCycleTicks>
+  </DeadAir.JamRulesDef>
+
+  <!-- ========== Jammed machines ========== -->
+  <HediffDef>
+    <defName>DMSDA_JammedMech</defName>
+    <label>jammed</label>
+    <description>Noise on every band. The sensors return ghosts and the limbs answer late. It clears a few seconds after the source goes quiet.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.85)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+
+    <comps>
+      <!-- Put back to full by every pulse of the jammer, so it fades by itself once the jamming stops -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>150</disappearsAfterTicks>
+      </li>
+    </comps>
+
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <label>faint</label>
+        <statFactors>
+          <MoveSpeed>0.9</MoveSpeed>
+          <AimingDelayFactor>1.15</AimingDelayFactor>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>strong</label>
+        <statFactors>
+          <MoveSpeed>0.8</MoveSpeed>
+          <AimingDelayFactor>1.35</AimingDelayFactor>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.7</minSeverity>
+        <label>overwhelming</label>
+        <statFactors>
+          <MoveSpeed>0.65</MoveSpeed>
+          <AimingDelayFactor>1.6</AimingDelayFactor>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ========== Jammed implants: severity is strength x number of implants ========== -->
+  <HediffDef>
+    <defName>DMSDA_JammedBionics</defName>
+    <label>bionics jammed</label>
+    <description>Every implant picks up the same noise and passes it on to the nerves. The more bionic parts a person has, the worse it gets. Archotech parts do not seem to notice.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.85)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+
+    <comps>
+      <!-- Put back to full by every pulse of the jammer, so it fades by itself once the jamming stops -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>150</disappearsAfterTicks>
+      </li>
+    </comps>
+
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <label>faint</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.05</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.05</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.15</minSeverity>
+        <label>uneasy</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.12</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>strong</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.22</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.22</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.18</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
+        <label>severe</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.35</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.35</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.28</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>overwhelming</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.5</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.5</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.4</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.22</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ========== Interference before the boss: comms only ========== -->
+  <GameConditionDef>
+    <defName>DMSDA_DeadChannels</defName>
+    <conditionClass>DeadAir.GameCondition_Interference</conditionClass>
+    <label>dead channels</label>
+    <description>One long note is drowning out every channel. The comms console cannot reach anyone.</description>
+    <endMessage>The channels are clear again.</endMessage>
+    <canBePermanent>false</canBePermanent>
+
+    <modExtensions>
+      <li Class="DeadAir.InterferenceExtension">
+        <strength>0</strength>
+      </li>
+    </modExtensions>
+  </GameConditionDef>
+
+  <!-- ========== Interference before the boss: everything, weakly ========== -->
+  <GameConditionDef>
+    <defName>DMSDA_FaintInterference</defName>
+    <conditionClass>DeadAir.GameCondition_Interference</conditionClass>
+    <label>rising interference</label>
+    <description>The noise is getting into anything with a circuit. Mechs, automatic turrets and people with bionics are weakly jammed.</description>
+    <endMessage>The interference has faded.</endMessage>
+    <canBePermanent>false</canBePermanent>
+
+    <modExtensions>
+      <li Class="DeadAir.InterferenceExtension">
+        <strength>0.3</strength>
+      </li>
+    </modExtensions>
+  </GameConditionDef>
+</Defs>

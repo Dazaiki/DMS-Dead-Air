@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ========== Twin Verdict: the turret ========== -->
+  <ThingDef ParentName="DMS_BaseCannonBuilding">
+    <defName>DMSDA_Turret_TwinVerdict</defName>
+    <uiOrder>3070</uiOrder>
+    <label>Twin Verdict</label>
+    <designatorDropdown>DMS_Turrets</designatorDropdown>
+    <description>Two 90 mm autocannons on one heavy mount, built to stop ultra-heavy mechs. Both barrels fire together, then stay quiet for several seconds while the next pair of shells is loaded. It cannot hit anything that gets close, so keep smaller guns beside it.
+
+Two homing rockets sit on its flank. They fire only when you give the order, and take a minute to reload.</description>
+    <techLevel>Industrial</techLevel>
+
+    <graphicData>
+      <texPath>Things/Turrets/DMSSR_Base_BeamLaser</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>4</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+
+    <size>(3,3)</size>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+
+    <statBases>
+      <MaxHitPoints>2500</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+      <WorkToBuild>25000</WorkToBuild>
+      <Beauty>-2</Beauty>
+      <ShootingAccuracyTurret>1</ShootingAccuracyTurret>
+    </statBases>
+
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1500</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_TurretGun">
+        <compClass>DeadAir.CompRocketRack</compClass>
+        <turretDef>DMSDA_Gun_VerdictRockets</turretDef>
+        <autoAttack>false</autoAttack>
+      </li>
+    </comps>
+
+    <building>
+      <turretGunDef>DMSDA_Gun_TwinVerdict</turretGunDef>
+      <turretTopDrawSize>5</turretTopDrawSize>
+      <turretTopOffset>(0,0)</turretTopOffset>
+      <turretBurstWarmupTime>2.5</turretBurstWarmupTime>
+      <turretBurstCooldownTime>6</turretBurstCooldownTime>
+    </building>
+
+    <constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+
+    <costList>
+      <Steel>400</Steel>
+      <Tungsteel>300</Tungsteel>
+      <ComponentStamped>30</ComponentStamped>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentFireControl>2</ComponentFireControl>
+    </costList>
+
+    <researchPrerequisites Inherit="False">
+      <li>DMSSR_ProjHPM</li>
+    </researchPrerequisites>
+
+    <uiIconPath>Things/Turrets/TwinVerdict</uiIconPath>
+    <uiIconScale>1.2</uiIconScale>
+  </ThingDef>
+
+  <!-- ========== Twin Verdict: its gun ========== -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>DMSDA_Gun_TwinVerdict</defName>
+    <label>twin 90 mm autocannon</label>
+    <description>The twin 90 mm barrels of a Twin Verdict, on a shared cradle.</description>
+
+    <graphicData>
+      <texPath>Things/Turrets/TwinVerdict</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>5</drawSize>
+    </graphicData>
+
+    <statBases>
+      <AccuracyTouch>0.4</AccuracyTouch>
+      <AccuracyShort>0.65</AccuracyShort>
+      <AccuracyMedium>0.85</AccuracyMedium>
+      <AccuracyLong>0.95</AccuracyLong>
+      <RangedWeapon_Cooldown>6</RangedWeapon_Cooldown>
+    </statBases>
+
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>DMSDA_Bullet_90mm</defaultProjectile>
+        <warmupTime>2.5</warmupTime>
+        <minRange>8.9</minRange>
+        <range>69.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+        <ai_AvoidFriendlyFireRadius>1.9</ai_AvoidFriendlyFireRadius>
+        <soundCast>DMS_Shot_Dawnblade</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>20</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+
+    <!-- For the mod Muzzle Flash: one barrel after the other -->
+    <modExtensions>
+      <li Class="MuzzleFlash.MuzzleFlashProps" MayRequire="IssacZhuang.MuzzleFlash">
+        <def>MF_StandardMuzzleFalsh</def>
+        <drawSize>(2.6,2.2)</drawSize>
+        <offsets>
+          <li>(2.3,0.12)</li>
+          <li>(2.3,-0.12)</li>
+        </offsets>
+        <isAlternately>true</isAlternately>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ========== 90 mm shell, also used by the Lone Verdict ========== -->
+  <!-- Only used without Combat Extended -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>DMSDA_Bullet_90mm</defName>
+    <label>90 mm armor piercing shell</label>
+
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2</drawSize>
+    </graphicData>
+
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>110</damageAmountBase>
+      <armorPenetrationBase>1.4</armorPenetrationBase>
+      <stoppingPower>5</stoppingPower>
+      <speed>110</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- ========== Twin Verdict: its rockets ========== -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>DMSDA_Gun_VerdictRockets</defName>
+    <label>Twin Verdict rockets</label>
+    <description>Two homing 70 mm rockets on the flank of a Twin Verdict. They fire only on your order.</description>
+
+    <graphicData>
+      <texPath>Things/Weapons/Hydra70</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+
+    <statBases>
+      <AccuracyTouch>0.5</AccuracyTouch>
+      <AccuracyShort>0.8</AccuracyShort>
+      <AccuracyMedium>0.9</AccuracyMedium>
+      <AccuracyLong>0.9</AccuracyLong>
+    </statBases>
+
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>DMSSR_HydraRocket</defaultProjectile>
+        <defaultCooldownTime>60</defaultCooldownTime>
+        <minRange>5.9</minRange>
+        <range>55</range>
+        <forcedMissRadius>0.1</forcedMissRadius><!-- the base game wants this on anything that explodes -->
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>25</ticksBetweenBurstShots>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- ========== Jamming: turret accuracy is halved ========== -->
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/DeadAir.JamRulesDef[defName="DMSDA_JamRules"]/turretAccuracyFactor</xpath>
+    <value>
+      <turretAccuracyFactor>0.5</turretAccuracyFactor>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/DeadAir.JamRulesDef[defName="DMSDA_JamRules"]/turretAccuracyOffset</xpath>
+    <value>
+      <turretAccuracyOffset>0</turretAccuracyOffset>
+    </value>
+  </Operation>
+
+  <!-- ========== The Cicada ========== -->
+
+  <!-- Armour: 35 mm RHA sharp, 90 MPa blunt -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]/statBases/ArmorRating_Sharp</xpath>
+    <value>
+      <ArmorRating_Sharp>35</ArmorRating_Sharp>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]/statBases/ArmorRating_Blunt</xpath>
+    <value>
+      <ArmorRating_Blunt>90</ArmorRating_Blunt>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]/statBases/ArmorRating_Heat</xpath>
+    <value>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]/statBases</xpath>
+    <value>
+      <CarryWeight>180</CarryWeight>
+      <CarryBulk>100</CarryBulk>
+      <AimingAccuracy>1.1</AimingAccuracy>
+      <ShootingAccuracyPawn>1.5</ShootingAccuracyPawn>
+      <MeleeDodgeChance>0</MeleeDodgeChance>
+      <MeleeCritChance>0.2</MeleeCritChance>
+      <MeleeParryChance>0</MeleeParryChance>
+      <MaxHitPoints>800</MaxHitPoints>
+      <NightVisionEfficiency>0.9</NightVisionEfficiency>
+      <ReloadSpeed>0.9</ReloadSpeed>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]/comps</xpath>
+    <value>
+      <li Class="CombatExtended.CompProperties_ArmorDurability">
+        <Durability>3000</Durability>
+        <Regenerates>true</Regenerates>
+        <RegenInterval>1250</RegenInterval>
+        <RegenValue>10</RegenValue>
+        <Repairable>true</Repairable>
+        <RepairIngredients>
+          <Steel>5</Steel>
+          <Tungsteel>5</Tungsteel>
+        </RepairIngredients>
+        <RepairTime>300</RepairTime>
+        <RepairValue>200</RepairValue>
+        <CanOverHeal>true</CanOverHeal>
+        <MaxOverHeal>300</MaxOverHeal>
+        <MinArmorPct>0.75</MinArmorPct>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]</xpath>
+    <value>
+      <li Class="CombatExtended.RacePropertiesExtensionCE">
+        <bodyShape>Vehicle</bodyShape>
+      </li>
+      <li Class="CombatExtended.PartialArmorExt">
+        <stats>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+            <parts>
+              <li>DMS_CompactSenser</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+            <parts>
+              <li>DMS_CompactSenser</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+            <parts>
+              <li>DMS_HoverRotor</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+            <parts>
+              <li>DMS_HoverRotor</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Sharp>0.9</ArmorRating_Sharp>
+            <parts>
+              <li>DMS_ChestBrain</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Blunt>0.9</ArmorRating_Blunt>
+            <parts>
+              <li>DMS_ChestBrain</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+            <parts>
+              <li>MechanicalArm</li>
+            </parts>
+          </li>
+          <li>
+            <useStatic>false</useStatic>
+            <ArmorRating_Blunt>0.7</ArmorRating_Blunt>
+            <parts>
+              <li>MechanicalArm</li>
+            </parts>
+          </li>
+        </stats>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="DMSDA_Mech_Cicada"]/tools</xpath>
+    <value>
+      <tools Inherit="False">
+        <li Class="CombatExtended.ToolCE">
+          <label>ram</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>60</power>
+          <cooldownTime>4</cooldownTime>
+          <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+          <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+          <armorPenetrationSharp>0</armorPenetrationSharp>
+          <armorPenetrationBlunt>40</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+  <!-- No ammo and no fire modes on the two rocket guns: a sub-turret cannot be reloaded, and an aimed shot would add its delay to the main gun -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>DMSDA_Gun_CicadaCanisters</defName>
+    <statBases>
+      <Bulk>20</Bulk>
+      <ShotSpread>0.18</ShotSpread>
+      <SwayFactor>1.3</SwayFactor>
+      <SightsEfficiency>1.5</SightsEfficiency>
+      <RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <recoilAmount>1.4</recoilAmount>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>DMSDA_Bullet_CicadaRocket_CE</defaultProjectile>
+      <warmupTime>1</warmupTime>
+      <range>55</range>
+      <minRange>5</minRange>
+      <burstShotCount>3</burstShotCount>
+      <ticksBetweenBurstShots>30</ticksBetweenBurstShots>
+      <soundCast>InfernoCannon_Fire</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>14</muzzleFlashScale>
+    </Properties>
+  </Operation>
+
+  <!-- Storm rockets: blast and splinters, nothing that goes through armour -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="DMSDA_Bullet_StormRocket"]/projectile/damageAmountBase</xpath>
+    <value>
+      <damageAmountBase>40</damageAmountBase>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="DMSDA_Bullet_StormRocket"]/comps</xpath>
+    <value>
+      <li Class="CombatExtended.CompProperties_Fragments">
+        <compClass>DeadAir.CE.CompStormFragments</compClass>
+        <fragments>
+          <Fragment_Small>8</Fragment_Small>
+        </fragments>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>DMSDA_Gun_VerdictRockets</defName>
+    <statBases>
+      <Bulk>20</Bulk>
+      <ShotSpread>0.1</ShotSpread>
+      <SwayFactor>1</SwayFactor>
+      <SightsEfficiency>2</SightsEfficiency>
+    </statBases>
+    <Properties>
+      <recoilAmount>1.4</recoilAmount>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>DMSDA_Bullet_HomingRocket_CE</defaultProjectile>
+      <defaultCooldownTime>60</defaultCooldownTime>
+      <range>86</range>
+      <minRange>5.9</minRange>
+      <burstShotCount>2</burstShotCount>
+      <ticksBetweenBurstShots>25</ticksBetweenBurstShots>
+      <soundCast>InfernoCannon_Fire</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>14</muzzleFlashScale>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </Properties>
+  </Operation>
+
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>DMSDA_Gun_TwinVerdict</defName>
+    <statBases>
+      <Mass>1500</Mass>
+      <Bulk>90</Bulk>
+      <SwayFactor>2.6</SwayFactor>
+      <ShotSpread>0.03</ShotSpread>
+      <SightsEfficiency>7</SightsEfficiency>
+      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <recoilAmount>1.4</recoilAmount>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Bullet_90mmCannonShell_AP</defaultProjectile>
+      <warmupTime>2.5</warmupTime>
+      <range>110</range>
+      <minRange>8.9</minRange>
+      <burstShotCount>2</burstShotCount>
+      <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
+      <soundCast>Explosion_Bomb</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>24</muzzleFlashScale>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </Properties>
+    <AmmoUser>
+      <magazineSize>12</magazineSize>
+      <reloadOneAtATime>false</reloadOneAtATime>
+      <reloadTime>24</reloadTime>
+      <ammoSet>AmmoSet_90mmCannonShell</ammoSet>
+    </AmmoUser>
+    <FireModes>
+      <aiUseBurstMode>true</aiUseBurstMode>
+      <aiAimMode>AimedShot</aiAimMode>
+      <aimedBurstShotCount>2</aimedBurstShotCount>
+    </FireModes>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="DMSDA_Turret_TwinVerdict"]/statBases/ShootingAccuracyTurret</xpath>
+    <value>
+      <ShootingAccuracyTurret>5</ShootingAccuracyTurret>
+    </value>
+  </Operation>
+
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>DMSDA_Gun_QuietWord</defName>
+    <statBases>
+      <Mass>12</Mass>
+      <Bulk>14</Bulk>
+      <ShotSpread>0.03</ShotSpread>
+      <SwayFactor>1.4</SwayFactor>
+      <SightsEfficiency>2</SightsEfficiency>
+      <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>DMSDA_Bullet_JamBolt_CE</defaultProjectile>
+      <range>58</range>
+      <warmupTime>1.8</warmupTime>
+      <burstShotCount>1</burstShotCount>
+      <ai_AvoidFriendlyFireRadius>5.9</ai_AvoidFriendlyFireRadius>
+      <recoilAmount>0.8</recoilAmount>
+      <muzzleFlashScale>7</muzzleFlashScale>
+      <soundCast>ChargeLance_Fire</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+    </Properties>
+    <FireModes>
+      <aiAimMode>AimedShot</aiAimMode>
+    </FireModes>
+  </Operation>
+
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>DMSDA_Gun_LoneVerdict</defName>
+    <statBases>
+      <Mass>380</Mass>
+      <Bulk>60</Bulk>
+      <ShotSpread>0.04</ShotSpread>
+      <SwayFactor>2.4</SwayFactor>
+      <SightsEfficiency>3</SightsEfficiency>
+      <RangedWeapon_Cooldown>3</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <recoilAmount>2</recoilAmount>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Bullet_90mmCannonShell_AP</defaultProjectile>
+      <warmupTime>2</warmupTime>
+      <range>90</range>
+      <minRange>5.9</minRange>
+      <burstShotCount>1</burstShotCount>
+      <soundCast>Explosion_Bomb</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>20</muzzleFlashScale>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </Properties>
+    <AmmoUser>
+      <magazineSize>5</magazineSize>
+      <reloadOneAtATime>false</reloadOneAtATime>
+      <reloadTime>10</reloadTime>
+      <ammoSet>AmmoSet_90mmCannonShell</ammoSet>
+    </AmmoUser>
+    <FireModes>
+      <aiAimMode>AimedShot</aiAimMode>
+    </FireModes>
+  </Operation>
+</Patch>

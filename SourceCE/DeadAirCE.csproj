@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>../CE/Assemblies/</OutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="UnityForwards/**" />
+    <ProjectReference Include="UnityForwards/UnityForwards.csproj"><Private>False</Private></ProjectReference>
+    <Reference Include="Assembly-CSharp"><HintPath>../../../Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>../../../UnityStubs.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Waylith"><HintPath>../../../Waylith.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="DeadAir"><HintPath>../Assemblies/DeadAir.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="CombatExtended"><HintPath>../../CombatExtended/Assemblies/CombatExtended.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+</Project>

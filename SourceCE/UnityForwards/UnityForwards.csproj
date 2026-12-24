@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Only for building. Combat Extended was built against UnityEngine.CoreModule, which this game does not ship:
+       its types live in UnityStubs. This stand-in tells the compiler so. It never goes into the mod. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>UnityEngine.CoreModule</AssemblyName>
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <OutputPath>obj/out/</OutputPath>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityStubs"><HintPath>../../../../UnityStubs.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+</Project>

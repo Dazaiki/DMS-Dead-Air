@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Dead Man's Switch - Dead Air</name>
+  <author>Dazaiki</author>
+  <packageId>dazaiki.dmsdeadair</packageId>
+  <description>Restarting the HPM project sent a query out on a band nobody has used for centuries. Something answered.
+
+Dead Air adds a jamming boss to The Dead Man's Switch and Synthriada, and lets you build your own once you have beaten it.
+
+HPM-5 "CICADA"
+A hovering ultra-heavy boss. While it is awake, your mechs, automatic turrets, comms and bionic colonists are jammed across the whole map. A pulse shield covers it and its escort. Finish "Restart HPM" and the warnings begin a few days later. Study the resonator it drops to gestate a Cicada that jams your enemies instead.
+
+TWIN VERDICT
+A heavy turret with two 90 mm autocannons, and two homing rockets you fire by hand.
+
+QUIET WORD
+A jammer rifle for colonists and mechs. Each bolt ends in a pulse that drops shields, freezes mechs and automatic turrets, and jams bionics. It does not spare your own side.
+
+LONE VERDICT
+A single 90 mm barrel for the largest automatroids to carry.
+
+CICADA BEACON
+Calls another Cicada, with a bigger escort each time.
+
+REQUIREMENTS
+Biotech, Harmony, Fortified Features Framework, The Dead Man's Switch II and Synthriada. Combat Extended is supported but not required.
+
+MADE WITH AI
+The code, the texts and the scripts that draw the textures were written with Claude under my direction. No image generator was used for the textures.
+
+CREDITS
+AOBA for The Dead Man's Switch and the Fortified Features Framework. Cephalopod and the Synthriada team for Synthriada. This is an unofficial addon. Its look follows their style, its own textures were drawn for this mod, and a few of their textures and sounds are used from the required mods.
+
+Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+    <li><packageId>Ludeon.RimWorld.Biotech</packageId><displayName>Biotech</displayName></li>
+    <li><packageId>AOBA.Framework</packageId><displayName>Fortified Features Framework</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3498575851</steamWorkshopUrl></li>
+    <li><packageId>Aoba.DeadManSwitch.Core</packageId><displayName>The Dead Man's Switch</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3819799478</steamWorkshopUrl></li>
+    <li><packageId>Cephalopod.DeadManSwitch.Synthriada</packageId><displayName>The Dead Man's Switch - Synthriada</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/3835512735</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>AOBA.Framework</li>
+    <li>Aoba.DeadManSwitch.Core</li>
+    <li>Cephalopod.DeadManSwitch.Synthriada</li>
+    <li>CETeam.CombatExtended</li>
+  </loadAfter>
+</ModMetaData>

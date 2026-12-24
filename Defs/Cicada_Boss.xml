@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ========== The boss and its escorts ========== -->
+  <BossDef>
+    <defName>DMSDA_Boss_Cicada</defName>
+    <kindDef>DMSDA_Mech_Cicada</kindDef>
+    <appearAfterTicks>0</appearAfterTicks>
+  </BossDef>
+
+  <BossgroupDef ParentName="BaseBossgroupNonMechanitor">
+    <defName>DMSDA_Cicada</defName>
+    <boss>DMSDA_Boss_Cicada</boss>
+    <quest>DMSDA_CicadaArrival</quest>
+    <repeatWaveStartIndex>3</repeatWaveStartIndex>
+    <leaderDescription>The {LEADERKIND_label} jams the whole map: mechs, automatic turrets, comms and anyone with bionics. A pulse shield covers it and whatever stays close. It does not stay in one place, and it gets louder the more it is hurt. EMP brings the shield down. Colonists without implants do not feel the jamming.</leaderDescription>
+
+    <waves>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <DMSSR_Mech_Scourge_Hostile>2</DMSSR_Mech_Scourge_Hostile>
+          <DMSSR_Mech_Skylark_Hostile>1</DMSSR_Mech_Skylark_Hostile>
+          <DMS_Mech_Tarantula>1</DMS_Mech_Tarantula>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <DMSSR_Mech_Scourge_Hostile>4</DMSSR_Mech_Scourge_Hostile>
+          <DMSSR_Mech_Skylark_Hostile>1</DMSSR_Mech_Skylark_Hostile>
+          <DMS_Mech_Tarantula>2</DMS_Mech_Tarantula>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <DMSSR_Mech_Scourge_Hostile>5</DMSSR_Mech_Scourge_Hostile>
+          <DMSSR_Mech_Skylark_Hostile>2</DMSSR_Mech_Skylark_Hostile>
+          <DMS_Mech_Tarantula>2</DMS_Mech_Tarantula>
+          <DMS_Mech_Bullfrog>1</DMS_Mech_Bullfrog>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>2</bossCount>
+        <escorts>
+          <DMSSR_Mech_Scourge_Hostile>7</DMSSR_Mech_Scourge_Hostile>
+          <DMSSR_Mech_Skylark_Hostile>2</DMSSR_Mech_Skylark_Hostile>
+          <DMS_Mech_Tarantula>3</DMS_Mech_Tarantula>
+          <DMS_Mech_Bullfrog>1</DMS_Mech_Bullfrog>
+        </escorts>
+      </li>
+    </waves>
+
+    <rewardDef>DMSDA_Resonator</rewardDef>
+
+    <modExtensions>
+      <li Class="DMS.ModExtension_BossSong">
+        <songDefs>
+          <li>DMS_Music_AbandonedRadarStation</li>
+        </songDefs>
+      </li>
+    </modExtensions>
+  </BossgroupDef>
+
+  <!-- ========== Its arrival: letters and quest text ========== -->
+  <QuestScriptDef>
+    <defName>DMSDA_CicadaArrival</defName>
+    <defaultHidden>true</defaultHidden>
+    <autoAccept>true</autoAccept>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->bossgroup</li>
+      </rulesStrings>
+    </questNameRules>
+
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->bossgroup</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <questContentRules>
+      <rulesStrings>
+        <li>bossDefeatedLetterLabel->[escortees0_label] silenced</li>
+        <li>bossDefeatedLetterText->The [escortees0_label] has gone quiet. Its [reward_label] lies somewhere in the wreckage.</li>
+        <li>bossDefeatedStudyChipLetterText->The [escortees0_label] has gone quiet. Its [reward_label] lies somewhere in the wreckage.\n\nStudy it to learn how to build one of your own.</li>
+      </rulesStrings>
+    </questContentRules>
+
+    <root Class="DMS.QuestNode_Root_BossgroupFactionExposed">
+      <factionDef>DMS_Legacy</factionDef>
+      <LetterLabelBossgroupSummoned>The signal is moving</LetterLabelBossgroupSummoned>
+      <LetterBossgroupSummoned>The source of the noise has left the ground. It is coming here, and it is not alone.\n\nIt will jam mechs, automatic turrets and bionics across the whole map. EMP shuts down its shield.</LetterBossgroupSummoned>
+      <LetterLabelBossgroupArrived>{BOSSLABEL}</LetterLabelBossgroupArrived>
+      <LetterBossgroupArrived>Every channel goes white at once.\n\n{LEADERDESC}\n\nIt arrives with:\n{WAVEDESC}</LetterBossgroupArrived>
+      <AlertBossgroupIncoming>{BOSSLABEL} approaching</AlertBossgroupIncoming>
+      <AlertBossgroupIncomingDesc>A {BOSSLABEL} is on its way here with its escort.</AlertBossgroupIncomingDesc>
+    </root>
+  </QuestScriptDef>
+
+  <!-- ========== What it drops ========== -->
+  <ThingDef ParentName="DMSSR_Resource">
+    <defName>DMSDA_Resonator</defName>
+    <label>dead-air resonator</label>
+    <description>The core of a Cicada's great disc, torn loose with its cables still attached. Nobody can find a power source in it, and it has not stopped humming. People with implants prefer not to stand next to it.\n\nStudy it to unlock the Dead air research. After that, each Cicada you gestate and each Quiet Word you make uses up one resonator.</description>
+    <stackLimit>10</stackLimit>
+    <useHitPoints>false</useHitPoints><!-- the shells that kill the Cicada must not destroy it -->
+    <graphicData>
+      <texPath>Things/Resource/Resonator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+
+    <statBases>
+      <Mass>5</Mass>
+      <MarketValue>4000</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+
+    <thingSetMakerTags Inherit="False" />
+    <tradeability>Sellable</tradeability>
+
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>1722500</analysisID>
+        <requiresMechanitor>false</requiresMechanitor>
+        <analysisDurationHours>0.5</analysisDurationHours>
+        <destroyedOnAnalyzed>false</destroyedOnAnalyzed>
+        <completedLetterLabel>Resonator studied: {RESEARCH} unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} took the resonator's measure and now understands enough to begin: {RESEARCH}.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Study...</activateLabelString>
+        <activateDescString>Study the resonator</activateDescString>
+        <jobString>Study the resonator</jobString>
+        <guiLabelString>Pick a colonist to study the resonator</guiLabelString>
+        <inspectString>A colonist can study this.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== Research ========== -->
+  <ResearchProjectDef>
+    <defName>DMSDA_DeadAir</defName>
+    <label>Dead air</label>
+    <description>Work out what the resonator is transmitting, and learn to transmit it yourself.\n\nUnlocks the HPM-5 "Cicada", the Quiet Word jammer rifle, and a beacon that calls another Cicada.\n\n&lt;i&gt;"We logged forty years of silence on that band. Then someone noticed that the silence had a carrier wave."&lt;/i&gt;</description>
+    <baseCost>0</baseCost>
+    <techLevel>Spacer</techLevel>
+
+    <prerequisites>
+      <li>DMSSR_ProjHPM</li>
+    </prerequisites>
+
+    <requiredAnalyzed>
+      <li>DMSDA_Resonator</li>
+    </requiredAnalyzed>
+
+    <researchViewX>5</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>DMS_ExpeditionalKnowledge</tab>
+    <knowledgeCategory>DMS_Sealed</knowledgeCategory>
+    <knowledgeCost>1000</knowledgeCost>
+  </ResearchProjectDef>
+
+  <!-- ========== Building your own ========== -->
+  <RecipeDef ParentName="BaseMechanoidRecipe">
+    <defName>DMSDA_Make_Cicada</defName>
+    <label>Gestate Cicada</label>
+    <description>Gestate an HPM-5 "Cicada", an ultra-heavy that jams every enemy on the map and shields whatever stays beside it. Uses up one dead-air resonator.</description>
+
+    <products>
+      <DMSDA_Mech_Cicada>1</DMSDA_Mech_Cicada>
+    </products>
+
+    <gestationCycles>7</gestationCycles>
+
+    <researchPrerequisites Inherit="False">
+      <li>DMSDA_DeadAir</li>
+      <li>DMS_HeavyAutomatroid</li>
+    </researchPrerequisites>
+
+    <descriptionHyperlinks>
+      <ThingDef>DMSDA_Resonator</ThingDef>
+      <ThingDef>DMSDA_Mech_Cicada</ThingDef>
+    </descriptionHyperlinks>
+
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DMSDA_Resonator</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>DMSSR_ActiveUnit</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Tungsteel</li>
+          </thingDefs>
+        </filter>
+        <count>250</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Artifuscle</li>
+          </thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentStamped</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HyperplasiaComputer</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PulsarEmitterUnit</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+
+    <recipeUsers Inherit="False">
+      <li>DMS_MechGestatorLarge</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ========== Calling another one ========== -->
+  <ThingDef ParentName="DMS_BossCallerBase">
+    <defName>DMSDA_CicadaBeacon</defName>
+    <uiOrder>6010</uiOrder>
+    <label>Cicada beacon</label>
+    <description>A Cicada's disc on a mast, tuned to the band the others still listen on. Switch it on and a sleeping Cicada will come to see who is calling. It attacks your colony, and its escort grows each time.\n\nThe call burns out the transmitter, so a beacon works only once. A destroyed Cicada leaves a resonator behind.</description>
+
+    <descriptionHyperlinks>
+      <ThingDef>DMSDA_Mech_Cicada</ThingDef>
+      <ThingDef>DMSDA_Resonator</ThingDef>
+    </descriptionHyperlinks>
+
+    <graphicData>
+      <texPath>Things/Building/CicadaBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.8,3.8)</drawSize>
+      <drawOffset>(0,0,0.25)</drawOffset>
+      <shadowData>
+        <volume>(2.6, 0.75, 0.8)</volume>
+        <offset>(0, 0, -1)</offset>
+      </shadowData>
+    </graphicData>
+
+    <size>(3,3)</size>
+
+    <costList>
+      <Steel>100</Steel>
+      <Tungsteel>25</Tungsteel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+
+    <researchPrerequisites>
+      <li>DMSDA_DeadAir</li>
+    </researchPrerequisites>
+
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Call a Cicada</useLabel>
+        <useDuration>900</useDuration>
+        <floatMenuFactionIcon>DMS_Legacy</floatMenuFactionIcon>
+      </li>
+      <li Class="DMS.CompPropertiesUseable_SummonRaid">
+        <bossgroupDef>DMSDA_Cicada</bossgroupDef>
+        <effecterDef>BurnoutMechlinkBoosterUsed</effecterDef>
+      </li>
+      <li Class="CompProperties_UseEffectDestroySelf">
+        <delayTicks>120</delayTicks>
+        <spawnKilledLeavings>true</spawnKilledLeavings>
+        <effecterDef>MechbandBuildingDestroyed</effecterDef>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

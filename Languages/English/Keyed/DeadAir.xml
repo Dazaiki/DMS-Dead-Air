@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The Cicada's jammer switch. {0}: energy in percent, {1}: energy at which it stops -->
+  <DMSDA_Jamming>jammer</DMSDA_Jamming>
+  <DMSDA_JammingDesc>Transmit on every band. Enemy mechs, automatic turrets, comms and people with bionics are jammed across the whole map. Your own side is not affected.\n\nUses {0}% of its energy per hour, and switches off by itself at {1}.</DMSDA_JammingDesc>
+  <DMSDA_LowEnergy>Not enough energy.</DMSDA_LowEnergy>
+
+  <!-- The Cicada's attacks as buttons. {0}: energy in percent or a time, {1}: seconds -->
+  <DMSDA_AttackCost>Uses {0}% of its energy. Ready again after {1} seconds.</DMSDA_AttackCost>
+  <DMSDA_Recharging>Ready in {0}</DMSDA_Recharging>
+  <DMSDA_Busy>Not possible right now.</DMSDA_Busy>
+
+  <!-- The Twin Verdict's rockets. {0}: a time -->
+  <DMSDA_FireRockets>fire rockets</DMSDA_FireRockets>
+  <DMSDA_FireRocketsDesc>Fire both homing rockets at a target you choose. They take {0} to reload.</DMSDA_FireRocketsDesc>
+  <DMSDA_Reloading>Reloading: {0}</DMSDA_Reloading>
+
+  <!-- What a jammed turret or comms console shows. {0}: strength in percent -->
+  <DMSDA_TurretJammed>Jammed: aims worse, fires slower and keeps cutting out</DMSDA_TurretJammed>
+  <DMSDA_TurretCutOut>Jammed: cut out</DMSDA_TurretCutOut>
+  <DMSDA_Overloaded>Overloaded</DMSDA_Overloaded>
+  <DMSDA_JammedStat>Jammed: {0}</DMSDA_JammedStat>
+  <DMSDA_CommsJammed>Cannot use: nothing but static on every channel</DMSDA_CommsJammed>
+</LanguageData>

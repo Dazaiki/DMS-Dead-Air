@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ========== Quiet Word: its bolt ========== -->
+  <!-- Light on purpose: the bolt is there to jam -->
+  <ThingDef ParentName="BaseBulletCE">
+    <defName>DMSDA_Bullet_JamBolt_CE</defName>
+    <label>jammer bolt</label>
+    <thingClass>CombatExtended.BulletCE</thingClass>
+
+    <graphicData>
+      <texPath>Things/Projectile/ChargeLanceShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>DMSDA_JamBolt</damageDef>
+      <damageAmountBase>8</damageAmountBase>
+      <armorPenetrationSharp>15</armorPenetrationSharp>
+      <armorPenetrationBlunt>10</armorPenetrationBlunt>
+      <speed>90</speed>
+      <explosionRadiusDisplayPadding>5</explosionRadiusDisplayPadding>
+    </projectile>
+
+    <comps>
+      <li>
+        <compClass>DeadAir.CE.CompJamPulseCE</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== Homing rockets of the Twin Verdict and the Cicada ========== -->
+  <!-- Synthriada's 70 mm rocket, with our own steering: theirs flies level, over the heads of people -->
+  <ThingDef Name="DMSDA_HomingRocket" ParentName="BaseBulletCE">
+    <defName>DMSDA_Bullet_HomingRocket_CE</defName>
+    <label>70 mm homing rocket</label>
+
+    <graphicData>
+      <texPath>Things/Projectile/Missile/70mm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <trajectoryWorker>DeadAir.CE.RocketTrajectoryWorker</trajectoryWorker>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>140</damageAmountBase>
+      <armorPenetrationSharp>180</armorPenetrationSharp>
+      <armorPenetrationBlunt>30</armorPenetrationBlunt>
+      <speed>60</speed>
+      <diameter>70</diameter>
+      <mass>9</mass>
+      <ballisticCoefficient>0.8</ballisticCoefficient>
+      <gravityFactor>0.35</gravityFactor>
+    </projectile>
+
+    <comps>
+      <li Class="CombatExtended.CompProperties_ExplosiveCE">
+        <damageAmountBase>80</damageAmountBase>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <explosiveRadius>1.5</explosiveRadius>
+        <damageFalloff>true</damageFalloff>
+        <explosionSound>MortarBomb_Explode</explosionSound>
+      </li>
+      <li Class="CombatExtended.CompProperties_ProjectileFleck">
+        <FleckDatas>
+          <li>
+            <fleck>Fleck_CERocketFlame</fleck>
+            <emissionsPerTick>2</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <scale>0.55~1</scale>
+            <originOffset>-0.3</originOffset>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmokeTrail</fleck>
+            <emissionsPerTick>1</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <scale>0.45~0.8</scale>
+            <originOffset>-0.65</originOffset>
+          </li>
+        </FleckDatas>
+      </li>
+    </comps>
+
+    <modExtensions>
+      <li Class="DeadAir.CE.RocketGuidance">
+        <steeringRate>0.03</steeringRate>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The Cicada fires far more of them, so each does less -->
+  <ThingDef ParentName="DMSDA_HomingRocket">
+    <defName>DMSDA_Bullet_CicadaRocket_CE</defName>
+
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageAmountBase>90</damageAmountBase>
+      <armorPenetrationSharp>120</armorPenetrationSharp>
+    </projectile>
+  </ThingDef>
+</Defs>

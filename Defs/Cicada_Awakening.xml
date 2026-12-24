@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ========== The warnings ========== -->
+  <!-- The first Cicada comes by itself, once per game. Later ones are called with the beacon. -->
+  <DeadAir.AwakeningDef>
+    <defName>DMSDA_CicadaAwakening</defName>
+    <label>Cicada awakening</label>
+    <research>DMSSR_ProjHPM</research>
+    <daysAfterResearch>3~6</daysAfterResearch>
+    <bossgroup>DMSDA_Cicada</bossgroup>
+
+    <warnings>
+      <li>
+        <letterLabel>Something is awake</letterLabel>
+        <letterText>Restarting the HPM project sent a query out on a band nobody has used for centuries. It was only a handshake, a machine asking whether anyone was there.\n\nToday something answered. The reply is one long, rising note from somewhere under the ground, and it has not stopped.</letterText>
+        <letterDef>NeutralEvent</letterDef>
+        <daysUntilNext>4</daysUntilNext>
+      </li>
+      <li>
+        <letterLabel>Dead channels</letterLabel>
+        <letterText>The note is on every channel now. The comms console picks up nothing else, and it will stay that way for about a day.\n\nWhatever is making it, it is closer than it was.</letterText>
+        <letterDef>NegativeEvent</letterDef>
+        <condition>DMSDA_DeadChannels</condition>
+        <conditionHours>24</conditionHours>
+        <daysUntilNext>3</daysUntilNext>
+      </li>
+      <li>
+        <letterLabel>Rising interference</letterLabel>
+        <letterText>It is no longer only the radios. Mechs miss their footing, automatic turrets hesitate, and everyone with an implant can feel it in the metal.\n\nThis should pass in a few hours. It feels like a test. EMP weapons and people without bionics may be worth having ready.</letterText>
+        <letterDef>ThreatSmall</letterDef>
+        <condition>DMSDA_FaintInterference</condition>
+        <conditionHours>6</conditionHours>
+        <daysUntilNext>3</daysUntilNext>
+      </li>
+    </warnings>
+  </DeadAir.AwakeningDef>
+</Defs>

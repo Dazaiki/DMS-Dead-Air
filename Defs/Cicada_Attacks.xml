@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Times are in seconds at normal speed, distances in cells. In which order an enemy tries them: the list in Cicada_Race.xml. -->
+
+  <!-- ========== The badly hurt Cicada ========== -->
+  <DeadAir.AttackDef>
+    <defName>DMSDA_Howl</defName>
+    <label>howl</label>
+    <description>Pure noise. Everyone in reach is stunned and deafened, on both sides.</description>
+    <attackClass>DeadAir.Attack_Howl</attackClass>
+    <atHealth>
+      <li>0.5</li>
+      <li>0.2</li>
+    </atHealth>
+    <warningSeconds>5</warningSeconds>
+    <effectSeconds>5</effectSeconds>
+    <radius>25</radius>
+    <canBeInterrupted>false</canBeInterrupted>
+    <hediff>DMSDA_RingingEars</hediff>
+    <warningSound>MechbandDishUsed</warningSound>
+    <strikeSound>Explosion_MechBandShockwave</strikeSound>
+    <warningMessage>The Cicada's disc begins to scream.</warningMessage>
+  </DeadAir.AttackDef>
+
+  <!-- ========== Overload pulse ========== -->
+  <DeadAir.AttackDef>
+    <defName>DMSDA_Overload</defName>
+    <label>overload pulse</label>
+    <description>Charge the disc for a few seconds, then release everything at once. Enemy automatic turrets go dead for a while, enemy mechs are stunned, and so are enemies with bionics, longer the more they carry.\n\nEMP or a stun while it charges stops it.</description>
+    <attackClass>DeadAir.Attack_Overload</attackClass>
+    <firstSeconds>25</firstSeconds>
+    <cooldownSeconds>45</cooldownSeconds>
+    <warningSeconds>4</warningSeconds>
+    <effectSeconds>10</effectSeconds>
+    <radius>45</radius>
+    <warningSound>MechResurrect_Warmup</warningSound>
+    <strikeSound>Explosion_MechBandShockwave</strikeSound>
+    <warningMessage>The Cicada is charging its disc.</warningMessage>
+    <playerCanUse>true</playerCanUse>
+    <energyCost>15</energyCost>
+    <iconPath>UI/Abilities/DMS_Shock</iconPath>
+  </DeadAir.AttackDef>
+
+  <!-- ========== Turrets that change sides ========== -->
+  <DeadAir.AttackDef>
+    <defName>DMSDA_Hijack</defName>
+    <label>turret hijack</label>
+    <description>Takes over automatic turrets for a few seconds.</description>
+    <attackClass>DeadAir.Attack_Hijack</attackClass>
+    <firstSeconds>12</firstSeconds>
+    <cooldownSeconds>40</cooldownSeconds>
+    <warningSeconds>2</warningSeconds>
+    <effectSeconds>8</effectSeconds>
+    <range>60</range>
+    <count>2</count>
+    <warningSound>ControlMech_Complete</warningSound>
+    <warningMessage>The Cicada is taking over automatic turrets.</warningMessage>
+  </DeadAir.AttackDef>
+
+  <!-- ========== False echoes ========== -->
+  <DeadAir.AttackDef>
+    <defName>DMSDA_Ghosts</defName>
+    <label>false signals</label>
+    <description>False echoes of itself, for the enemy to shoot at.</description>
+    <attackClass>DeadAir.Attack_Ghosts</attackClass>
+    <firstSeconds>18</firstSeconds>
+    <cooldownSeconds>50</cooldownSeconds>
+    <effectSeconds>20</effectSeconds>
+    <range>60</range>
+    <count>3</count>
+    <thing>DMSDA_SignalGhost</thing>
+    <strikeSound>MechSelfShutdown</strikeSound>
+  </DeadAir.AttackDef>
+
+  <!-- ========== Rocket storm ========== -->
+  <DeadAir.AttackDef>
+    <defName>DMSDA_Storm</defName>
+    <label>rocket storm</label>
+    <description>Fourteen light rockets that come down over one area. Circles on the ground show where. They need a clear line of sight. They hit friends as well as enemies, and thick rock stops them.</description>
+    <attackClass>DeadAir.Attack_Storm</attackClass>
+    <firstSeconds>8</firstSeconds>
+    <cooldownSeconds>30</cooldownSeconds>
+    <warningSeconds>2</warningSeconds>
+    <range>45</range>
+    <radius>7</radius>
+    <count>14</count>
+    <thing>DMSDA_Bullet_StormRocket</thing>
+    <strikeSound>RocketswarmLauncher_Fire</strikeSound>
+    <playerCanUse>true</playerCanUse>
+    <energyCost>12</energyCost>
+    <iconPath>Things/Weapons/Hydra70</iconPath>
+  </DeadAir.AttackDef>
+
+  <!-- ========== Dash ========== -->
+  <DeadAir.AttackDef>
+    <defName>DMSDA_Dash</defName>
+    <label>jet dash</label>
+    <description>A short burst from the thrusters, in a straight line. Walls stop it.</description>
+    <attackClass>DeadAir.Attack_Dash</attackClass>
+    <firstSeconds>4</firstSeconds>
+    <cooldownSeconds>7</cooldownSeconds>
+    <range>20</range>
+    <thing>DMSDA_DashFlyer</thing>
+    <strikeSound>JumpMechLaunch</strikeSound>
+    <playerCanUse>true</playerCanUse>
+    <energyCost>2</energyCost>
+    <iconPath>UI/Abilities/MechLongJump</iconPath>
+  </DeadAir.AttackDef>
+
+  <!-- ========== What the attacks use ========== -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>DMSDA_WarningCircle</defName>
+    <label>warning</label>
+    <thingClass>DeadAir.WarningCircle</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <drawOffscreen>true</drawOffscreen>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+  </ThingDef>
+
+  <ThingDef ParentName="PawnFlyerBase">
+    <defName>DMSDA_DashFlyer</defName>
+    <thingClass>DeadAir.DashFlyer</thingClass>
+    <soundImpactDefault>JumpMechLand</soundImpactDefault>
+    <pawnFlyer>
+      <flightDurationMin>0.4</flightDurationMin>
+      <flightSpeed>26</flightSpeed>
+      <heightFactor>0.4</heightFactor><!-- it stays low: a dash, not a leap -->
+    </pawnFlyer>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>DMSDA_Bullet_StormRocket</defName>
+    <label>light rocket</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Missile/70mm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>22</damageAmountBase>
+      <explosionRadius>1.9</explosionRadius>
+      <explosionDamageFalloff>true</explosionDamageFalloff>
+      <speed>24</speed>
+      <flyOverhead>true</flyOverhead>
+      <arcHeightFactor>6</arcHeightFactor>
+      <shadowSize>0.6</shadowSize>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+    </projectile>
+    <comps>
+      <li Class="Fortified.CompProperties_AfterBurner">
+        <lifeTime>120</lifeTime>
+        <ExhaustFleck>DMS_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0, 0.9)</li>
+            <li>(1, 0.6)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>DMS_Fleck_RocketSmokeTrail</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0, 0.6)</li>
+            <li>(1, 0.4)</li>
+          </points>
+        </SmokeCurve>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- A Building, because the game lets only pawns and buildings belong to a side -->
+  <ThingDef>
+    <defName>DMSDA_SignalGhost</defName>
+    <label>false signal</label>
+    <description>An echo of the Cicada that is not really there. Nobody can tell the difference. One hit and it is gone.</description>
+    <category>Building</category>
+    <thingClass>DeadAir.SignalGhost</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType>
+    <altitudeLayer>Pawn</altitudeLayer>
+    <passability>Standable</passability>
+    <fillPercent>0.6</fillPercent><!-- Combat Extended aims at this height -->
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <rotatable>true</rotatable>
+    <castEdgeShadows>false</castEdgeShadows>
+    <graphicData>
+      <texPath>Things/Cicada/Cicada</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <color>(0.65, 0.85, 1, 0.55)</color>
+      <drawSize>3.5</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>10</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+  </ThingDef>
+
+  <!-- ========== After the howl ========== -->
+  <!-- Severity is 1 at first and runs out in a day. Deaf until 0.92: about two hours. -->
+  <HediffDef>
+    <defName>DMSDA_RingingEars</defName>
+    <label>ringing ears</label>
+    <description>The noise has stopped, but the ears have not noticed. Hearing comes back over about a day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.85)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+
+    <comps>
+      <li Class="DeadAir.HediffCompProperties_FadeByClock">
+        <days>1</days>
+      </li>
+    </comps>
+
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+        <label>fading</label>
+        <capMods>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>ringing</label>
+        <statFactors>
+          <ShootingAccuracyPawn>0.9</ShootingAccuracyPawn>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>-0.4</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.03</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.65</minSeverity>
+        <label>loud</label>
+        <statFactors>
+          <ShootingAccuracyPawn>0.8</ShootingAccuracyPawn>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>-0.7</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.06</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.92</minSeverity>
+        <label>deaf</label>
+        <statFactors>
+          <ShootingAccuracyPawn>0.7</ShootingAccuracyPawn>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Hearing</capacity>
+            <setMax>0</setMax>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>DMSDA_RingingEars</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>DMSDA_RingingEars</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>faint ringing</label>
+        <description>It's almost gone. I keep listening for it anyway.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>ringing ears</label>
+        <description>There is a note in my head and it will not stop.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>ringing ears</label>
+        <description>I can see people talking. I hear only that thing.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>deafened</label>
+        <description>I can't hear anything. Not even myself.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

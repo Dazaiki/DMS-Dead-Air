@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Jammed turrets aim worse -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="ShootingAccuracyTurret"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="ShootingAccuracyTurret"]/parts</xpath>
+      <value>
+        <li Class="DeadAir.StatPart_Jammed" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="ShootingAccuracyTurret"]</xpath>
+      <value>
+        <parts>
+          <li Class="DeadAir.StatPart_Jammed" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- Dentures count as an implant for the game, but there is nothing in them to jam -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/HediffDef[defName="Denture"]</xpath>
+    <value>
+      <li Class="DeadAir.JamResponse">
+        <factor>0</factor>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- A dead Cicada of yours can be brought back like any other ultra-heavy -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="DMS_ResurrectUltraheavyMech"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>Corpse_DMSDA_Mech_Cicada</li>
+    </value>
+  </Operation>
+</Patch>

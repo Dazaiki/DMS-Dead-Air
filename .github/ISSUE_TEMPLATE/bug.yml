@@ -1,0 +1,23 @@
+name: Bug report
+description: Something in Dead Air is broken
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: ce
+    attributes:
+      label: Do you use Combat Extended?
+      options: ["No", "Yes"]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: >-
+        Drag in Player.log from %USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios. It can contain your Windows user name, so check it first.

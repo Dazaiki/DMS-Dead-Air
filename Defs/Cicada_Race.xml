@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ========== How an enemy Cicada behaves ========== -->
+  <!-- An enemy Cicada stays back at rocket range, near enough that its escorts can use the shield. Yours follows orders. -->
+  <ThinkTreeDef>
+    <defName>DMSDA_CicadaConstant</defName>
+
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+        <li Class="ThinkNode_ConditionalOfPlayerFaction">
+          <invert>true</invert>
+          <subNodes>
+            <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+              <subNodes>
+                <li Class="DMS.ThinkNode_ConditionalHostileWithin">
+                  <includeHostileDoors>true</includeHostileDoors>
+                  <subNodes>
+                    <li Class="DMS.JobGiver_AICarrierStandoff">
+                      <standoffFactor>0.6</standoffFactor>
+                      <maxReachFactor>0.95</maxReachFactor>
+                      <respectHostileRange>false</respectHostileRange>
+                    </li>
+                  </subNodes>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <!-- ========== How it is drawn ========== -->
+  <!-- As DMS_ClusterWeaver, without its raised body: the game draws silhouettes, such as the red one without bandwidth, at the pawn's own place.
+       The game mirrors every west picture; ours is drawn facing west already, so it is mirrored back. -->
+  <PawnRenderTreeDef>
+    <defName>DMSDA_Cicada</defName>
+
+    <root Class="PawnRenderNodeProperties_Parent">
+      <debugLabel>Root</debugLabel>
+      <tagDef>Root</tagDef>
+      <children>
+        <li>
+          <debugLabel>Body</debugLabel>
+          <tagDef>Body</tagDef>
+          <nodeClass>PawnRenderNode_AnimalPart_Body</nodeClass>
+          <workerClass>PawnRenderNodeWorker_AnimalBody</workerClass>
+          <useRottenColor>true</useRottenColor>
+          <drawData>
+            <dataWest>
+              <flip>true</flip>
+            </dataWest>
+          </drawData>
+          <children>
+            <li>
+              <debugLabel>Wounds</debugLabel>
+              <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+              <workerClass>PawnRenderNodeWorker_OverlayWounds</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <useGraphic>false</useGraphic>
+              <baseLayer>3</baseLayer>
+            </li>
+            <li>
+              <debugLabel>Firefoam</debugLabel>
+              <nodeClass>PawnRenderNode_AnimalPart</nodeClass>
+              <workerClass>PawnRenderNodeWorker_OverlayFirefoam</workerClass>
+              <overlayLayer>Body</overlayLayer>
+              <useGraphic>false</useGraphic>
+              <baseLayer>10</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li Class="PawnRenderNodeProperties_Carried">
+          <debugLabel>Carried thing</debugLabel>
+          <workerClass>PawnRenderNodeWorker_Carried</workerClass>
+          <tagDef>DMS_ClusterWeaver_WeaponMount</tagDef><!-- the hover animation moves it with the body -->
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+  <!-- ========== The race ========== -->
+  <ThingDef ParentName="BaseAutomatroidRace">
+    <defName>DMSDA_Mech_Cicada</defName>
+    <label>Cicada</label>
+    <description>An ultra-heavy electronic warfare automatroid, the fifth design of the HPM project. Thrusters throw it from one side of the battlefield to the other faster than most guns can follow.
+
+The great disc on its back transmits on every band at once. Across the whole map, hostile mechs stumble, automatic turrets cut out, comms go dead, and bionic implants turn against the people who carry them. The small disc on its arm projects a pulse shield over itself and anything standing close. Three canisters hold homing 70 mm rockets, and racks of lighter ones for everything else.
+
+EMP brings the shield down. Stunning or downing the Cicada stops the jamming.
+
+Its file in the HPM archive ends with a burial order and a depth. The name of whoever signed it has been cut out.</description>
+
+    <statBases>
+      <BandwidthCost>8</BandwidthCost>
+      <WastepacksPerRecharge>4</WastepacksPerRecharge>
+      <MoveSpeed>4</MoveSpeed>
+      <ArmorRating_Sharp>1.1</ArmorRating_Sharp>
+      <ArmorRating_Blunt>1.3</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.9</ArmorRating_Heat>
+      <StaggerDurationFactor>0</StaggerDurationFactor>
+    </statBases>
+
+    <race>
+      <body>DMS_Chop</body>
+      <baseBodySize>3.5</baseBodySize>
+      <baseHealthScale>6</baseHealthScale>
+      <renderTree>DMSDA_Cicada</renderTree>
+      <thinkTreeConstant>DMSDA_CicadaConstant</thinkTreeConstant>
+      <mechWeightClass>UltraHeavy</mechWeightClass>
+      <nameGenerator>DMS_VanguardMechHeavy</nameGenerator>
+      <mechFixedSkillLevel>10</mechFixedSkillLevel>
+    </race>
+
+    <killedLeavingsPlayerHostile>
+      <DMSDA_Resonator>1</DMSDA_Resonator>
+    </killedLeavingsPlayerHostile>
+
+    <butcherProducts>
+      <SiliCompound>50</SiliCompound>
+      <DMS_ChunkSlag>3</DMS_ChunkSlag>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </butcherProducts>
+
+    <comps>
+      <!-- Big disc -->
+      <li Class="DeadAir.CompProperties_CicadaJammer">
+        <strength>1</strength>
+        <energyPerHour>8</energyPerHour>
+        <minEnergyPercent>0.1</minEnergyPercent>
+        <jamPower>0.8</jamPower>
+        <worldRange>10</worldRange>
+        <blocksComms>false</blocksComms><!-- ours only blocks enemies' comms; the framework's would block yours too -->
+      </li>
+
+      <!-- Small disc -->
+      <li Class="CompProperties_ProjectileInterceptor">
+        <radius>7</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <color>(0.4, 0.4, 0.6)</color>
+        <reactivateEffect>BulletShieldGenerator_Reactivate</reactivateEffect>
+        <activeSound>BulletShield_Ambience</activeSound>
+        <hitPoints>1500</hitPoints>
+        <hitPointsRestoreInstantlyAfterCharge>true</hitPointsRestoreInstantlyAfterCharge>
+        <chargeDurationTicks>1800</chargeDurationTicks>
+        <rechargeHitPointsIntervalTicks>120</rechargeHitPointsIntervalTicks>
+        <minIdleAlpha>0.5</minIdleAlpha>
+        <drawWithNoSelection>true</drawWithNoSelection>
+        <disarmedByEmpForTicks>3000</disarmedByEmpForTicks>
+        <gizmoTipKey>ProjectileInterceptorTip</gizmoTipKey>
+      </li>
+
+      <!-- Canisters: no node of their own, they are already in the body's picture -->
+      <li Class="Fortified.CompPropertiesMultipleTurretGun">
+        <subTurrets>
+          <li>
+            <ID>rocket canisters</ID>
+            <turret>DMSDA_Gun_CicadaCanisters</turret>
+            <autoAttack>true</autoAttack>
+            <warmingTime>1.5</warmingTime>
+          </li>
+        </subTurrets>
+      </li>
+
+      <li Class="DeadAir.CompProperties_RocketAim" />
+
+      <!-- Special attacks: Cicada_Attacks.xml. An enemy uses the first one that is ready. -->
+      <li Class="DeadAir.CompProperties_Attacks">
+        <attacks>
+          <li>DMSDA_Howl</li>
+          <li>DMSDA_Overload</li>
+          <li>DMSDA_Hijack</li>
+          <li>DMSDA_Ghosts</li>
+          <li>DMSDA_Storm</li>
+          <li>DMSDA_Dash</li>
+        </attacks>
+        <pauseSeconds>1.5</pauseSeconds>
+      </li>
+
+      <!-- Hovering -->
+      <li Class="Fortified.CompProperties_FlyingFleckThrower">
+        <burstOffsetRange>(1.5,3.5)</burstOffsetRange>
+        <fleckOnSoil>DustPuff</fleckOnSoil>
+        <fleckOnSnow>AirPuff</fleckOnSnow>
+        <activeAnimation>DMS_HoverHeavy</activeAnimation>
+        <sizeRange>(1.8,2.6)</sizeRange>
+      </li>
+      <li Class="Fortified.CompProperties_Floating">
+        <canCrossWater>true</canCrossWater>
+      </li>
+    </comps>
+
+    <tools Inherit="False">
+      <li>
+        <label>ram</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>40</power>
+        <cooldownTime>4</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+
+    <modExtensions>
+      <!-- Only a tag that no weapon has: it cannot pick up a weapon -->
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>true</EnableWeaponFilter>
+        <UsableWeaponTags>
+          <li>DMSDA_NoWeapon</li>
+        </UsableWeaponTags>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ========== The pawn kind ========== -->
+  <PawnKindDef ParentName="BaseAutomatroidKind">
+    <defName>DMSDA_Mech_Cicada</defName>
+    <label>Cicada</label>
+    <race>DMSDA_Mech_Cicada</race>
+    <isFighter>true</isFighter>
+    <combatPower>600</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <isBoss>true</isBoss>
+
+    <weaponTags />
+    <weaponMoney>0~0</weaponMoney>
+
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Cicada/Cicada</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3.5</drawSize>
+          <color>(255, 255, 255)</color>
+          <shadowData>
+            <volume>(1.3,0.75,1.3)</volume>
+            <offset>(0,0,-1.2)</offset><!-- well below the body: it hovers -->
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Cicada/Cicada</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3.5</drawSize>
+          <color>(255, 255, 255)</color>
+          <shadowData>
+            <volume>(1.3,0.75,1.3)</volume>
+            <offset>(0,0,-1.2)</offset><!-- well below the body: it hovers -->
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+
+    <abilities>
+      <li>DMS_RepairMode</li>
+    </abilities>
+  </PawnKindDef>
+
+  <!-- ========== Its rocket canisters ========== -->
+  <ThingDef ParentName="DMS_AutomatroidTurretGun">
+    <defName>DMSDA_Gun_CicadaCanisters</defName>
+    <label>rocket canisters</label>
+    <description>Three canisters of homing 70 mm rockets, fired one after another.</description>
+
+    <graphicData>
+      <texPath>Things/Weapons/Hydra70</texPath>
+      <drawSize>1</drawSize>
+    </graphicData>
+
+    <statBases>
+      <AccuracyTouch>0.5</AccuracyTouch>
+      <AccuracyShort>0.7</AccuracyShort>
+      <AccuracyMedium>0.8</AccuracyMedium>
+      <AccuracyLong>0.7</AccuracyLong>
+      <RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+    </statBases>
+
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>DMSSR_HydraRocket</defaultProjectile>
+        <warmupTime>1</warmupTime>
+        <range>38</range>
+        <minRange>4</minRange>
+        <forcedMissRadius>0.1</forcedMissRadius><!-- the base game wants this on anything that explodes -->
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>30</ticksBetweenBurstShots>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+</Defs>
