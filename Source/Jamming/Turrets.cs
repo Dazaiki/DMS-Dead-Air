@@ -39,9 +39,18 @@ public static class Turrets
     public static void StartOver(Building_Turret turret)
     {
         turret.OrderAttack(LocalTargetInfo.Invalid);
-        turret.AttackVerb.Reset();
+        Verb verb = turret.AttackVerb;
+        Action pauseAfterBurst = verb.castCompleteCallback;
+        verb.Reset(); // also forgets that call, and without it the turret never pauses again
+        verb.castCompleteCallback = pauseAfterBurst;
         ForgetTarget(turret);
     }
+
+    /// <summary>The player's order not to shoot. The game drops it as soon as a turret is not the player's.</summary>
+    public static bool HoldsFire(Building_Turret turret) => Traverse.Create(turret).Field("holdFire").GetValue<bool>();
+
+    /// <summary>Only for a turret for which <see cref="HoldsFire"/> was true, so it has the field.</summary>
+    public static void HoldFire(Building_Turret turret) => Traverse.Create(turret).Field("holdFire").SetValue(true);
 
     private static void ForgetTarget(Building_Turret turret) => Traverse.Create(turret).Method("ResetCurrentTarget").GetValue();
 }

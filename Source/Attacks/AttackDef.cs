@@ -23,6 +23,9 @@ public class AttackDef : Def
     public float range;
     public float radius;
 
+    /// <summary>For <see cref="Attack_Dash"/>: how far an enemy that uses it stays from the nearest of its own enemies.</summary>
+    public FloatRange keepDistance;
+
     public int count = 1;
 
     /// <summary>EMP or a stun during the warning ends it.</summary>

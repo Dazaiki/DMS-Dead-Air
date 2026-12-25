@@ -62,6 +62,15 @@ public abstract class Attack : IExposable
     protected void Mark(Vector3 center, float radius, int ticks) =>
         circles.Add(WarningCircle.Spawn(center, Map, radius, ticks, hostile: Pawn.HostileTo(Faction.OfPlayer)));
 
+    /// <summary>What the oldest mark warns of can no longer be stopped: it stays until its own time is up.</summary>
+    protected void LetGoOfFirstMark()
+    {
+        if (circles.Count > 0)
+        {
+            circles.RemoveAt(0);
+        }
+    }
+
     // ---------- For the comp ----------
 
     public void SetReadyIn(float seconds) => readyTick = GenTicks.TicksGame + seconds.SecondsToTicks();
@@ -112,7 +121,7 @@ public abstract class Attack : IExposable
         Stop();
     }
 
-    /// <summary>Ends it and takes its circles away. Safe for a pawn that is no longer on the map.</summary>
+    /// <summary>Ends it and takes away the circles it still has. Safe for a pawn that is no longer on the map.</summary>
     public void Stop()
     {
         circles.ForEach(WarningCircle.Clear);

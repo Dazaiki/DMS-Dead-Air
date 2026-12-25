@@ -122,6 +122,7 @@ public class CompAttacks : ThingComp
             defaultDesc = $"{def.description}\n\n{"DMSDA_AttackCost".Translate(def.energyCost.ToString("0.#"), def.cooldownSeconds.ToString("0.#"))}",
             icon = def.Icon,
             action = () => Order(attack),
+            onHover = () => GenDraw.DrawCircleOutline(Pawn.DrawPos, def.range > 0f ? def.range : def.radius),
         };
         if (WhyNot(attack) is { } reason)
         {
@@ -167,7 +168,8 @@ public class CompAttacks : ThingComp
                     GenDraw.DrawCircleOutline(target.CenterVector3, Mathf.Max(attack.def.radius, 1f));
                 }
             },
-            targetValidator: attack.CanTarget);
+            targetValidator: attack.CanTarget,
+            caster: Pawn); // stops the aiming when it dies or the player looks at another map
     }
 
     private void Use(Attack attack, LocalTargetInfo target)

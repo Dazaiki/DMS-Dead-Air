@@ -66,7 +66,7 @@ public class StolenTurrets(Map owner) : MapComponent(owner)
     {
         foreach (StolenTurret theft in thefts)
         {
-            theft.GiveBack();
+            theft.GiveBack(map);
             all.Remove(theft);
         }
     }
@@ -85,6 +85,7 @@ public class StolenTurret : IExposable
     private Faction owner;
     private Pawn thief;
     private int untilTick;
+    private bool heldFire;
     private WarningCircle circle;
 
     public Building_Turret Turret => turret;
@@ -106,17 +107,28 @@ public class StolenTurret : IExposable
         this.turret = turret;
         this.thief = thief;
         owner = turret.Faction;
+        heldFire = Turrets.HoldsFire(turret);
         untilTick = GenTicks.TicksGame + ticks;
         circle = WarningCircle.Spawn(turret.TrueCenter(), turret.Map, turret.def.size.x, ticks, hostile: thief.HostileTo(Faction.OfPlayer));
         ChangeSides(thief.Faction);
     }
 
-    public void GiveBack()
+    public void GiveBack(Map map)
     {
         WarningCircle.Clear(circle);
         if (turret is { Destroyed: false })
         {
             ChangeSides(owner);
+            if (heldFire)
+            {
+                Turrets.HoldFire(turret);
+            }
+        }
+        else if (turret is { HitPoints: <= 0 })
+        {
+            // Shot down while stolen: the game plans a new one only for what belonged to the player
+            turret.SetFactionDirect(owner);
+            ThingUtility.CheckAutoRebuildOnDestroyed(turret, DestroyMode.KillFinalize, map, turret.def);
         }
     }
 
@@ -137,6 +149,7 @@ public class StolenTurret : IExposable
         Scribe_References.Look(ref owner, "owner");
         Scribe_References.Look(ref thief, "thief");
         Scribe_Values.Look(ref untilTick, "untilTick");
+        Scribe_Values.Look(ref heldFire, "heldFire");
         Scribe_References.Look(ref circle, "circle");
     }
 }

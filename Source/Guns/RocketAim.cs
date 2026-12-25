@@ -45,10 +45,11 @@ public class CompRocketAim : ThingComp
     private Thing Target(SubTurret gun, List<Thing> enemies)
     {
         // Both questions: under Combat Extended a tall machine can "hit" people over a wall that its gun will not shoot across
-        List<Thing> inSight = enemies.FindAll(enemy => gun.CurrentEffectiveVerb.CanHitTarget(enemy) && parent.CanSee(enemy));
-        return inSight.Count > 0
-            ? inSight.Find(enemy => enemy is Building_Turret or Pawn { RaceProps.IsMechanoid: true })
-            : WayIn(gun, enemies);
+        bool InSight(Thing enemy) => gun.CurrentEffectiveVerb.CanHitTarget(enemy) && parent.CanSee(enemy);
+
+        // Machines first, and no further than the nearest in sight: with many enemies this is the dearest question the mod asks
+        return enemies.Find(enemy => enemy is (Building_Turret or Pawn { RaceProps.IsMechanoid: true }) && InSight(enemy))
+            ?? (enemies.Exists(InSight) ? null : WayIn(gun, enemies));
     }
 
     /// <summary>The wall or door between it and the nearest enemy it can shoot a way to. Stays with one until it falls. Null for bare rock.</summary>

@@ -51,6 +51,7 @@ public class Attack_Storm : Attack
         IntVec3 cell = cells[tick / TicksBetweenRockets];
         var rocket = (Projectile)GenSpawn.Spawn(def.thing, Pawn.Position, Map);
         rocket.Launch(Pawn, Pawn.DrawPos, cell, cell, ProjectileHitFlags.None);
+        LetGoOfFirstMark();
         FleckMaker.ThrowSmoke(Pawn.DrawPos, Map, 1.5f);
         FleckMaker.ThrowFireGlow(Pawn.DrawPos, Map, 1f);
     }

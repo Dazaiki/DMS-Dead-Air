@@ -65,17 +65,33 @@ public class CompRocketRack : CompTurretGun
             icon = gun.def.uiIcon,
             action = PickTarget,
         };
-        if (!Powered)
+        if (WhyNot() is { } reason)
         {
-            fire.Disable("NoPower".Translate());
-        }
-        else if (Firing || Reloading)
-        {
-            fire.Disable("DMSDA_Reloading".Translate(burstCooldownTicksLeft.ToStringSecondsFromTicks()));
+            fire.Disable(reason);
         }
 
         yield return fire;
     }
+
+    /// <summary>Why it cannot fire right now. Null if it can.</summary>
+    private string WhyNot()
+    {
+        if (!Powered)
+        {
+            return "NoPower".Translate();
+        }
+
+        if (KnockOuts.IsShutDown(parent))
+        {
+            return "DMSDA_TurretCutOut".Translate();
+        }
+
+        return Firing || Reloading ? "DMSDA_Reloading".Translate(burstCooldownTicksLeft.ToStringSecondsFromTicks()).ToString() : null;
+    }
+
+    /// <summary>Asked again at the click: while the player was aiming, the turret can have been stolen or knocked out.</summary>
+    private bool CanFireAt(LocalTargetInfo target) =>
+        parent.Faction == Faction.OfPlayer && parent.Map == Find.CurrentMap && WhyNot() == null && AttackVerb.CanHitTarget(target);
 
     private void PickTarget() => Find.Targeter.BeginTargeting(
         targetParams: AttackVerb.verbProps.targetParams,
@@ -88,5 +104,5 @@ public class CompRocketRack : CompTurretGun
                 GenDraw.DrawTargetHighlight(target);
             }
         },
-        targetValidator: target => AttackVerb.CanHitTarget(target));
+        targetValidator: CanFireAt);
 }

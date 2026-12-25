@@ -13,7 +13,11 @@ public abstract class Attack_Pulse : Attack
     {
         FleckMaker.Static(Pawn.DrawPos, Map, DeadAirDefOf.ShockwaveFast, 4f);
         FleckMaker.ThrowLightningGlow(Pawn.DrawPos, Map, 6f);
-        Find.CameraDriver.shaker.DoShake(1f);
+        if (Map == Find.CurrentMap)
+        {
+            Find.CameraDriver.shaker.DoShake(1f);
+        }
+
         Hit(MapPart<KnockOuts>.Of(Map));
     }
 

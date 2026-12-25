@@ -192,6 +192,14 @@
     </Properties>
   </Operation>
 
+  <!-- Its rockets reach farther, so its legs keep 27 to 39 cells away. The dash has to agree with them. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/DeadAir.AttackDef[defName="DMSDA_Dash"]/keepDistance</xpath>
+    <value>
+      <keepDistance>22~44</keepDistance>
+    </value>
+  </Operation>
+
   <!-- Storm rockets: blast and splinters, nothing that goes through armour -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="DMSDA_Bullet_StormRocket"]/projectile/damageAmountBase</xpath>

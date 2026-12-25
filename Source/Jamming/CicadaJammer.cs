@@ -42,6 +42,9 @@ public class CompCicadaJammer : CompJammer, IJamSource
 
     public float Strength => Props.strength;
 
+    /// <summary>The framework's missiles and radar on the world map. It leaves all of that out unless some mod asks for it.</summary>
+    private bool HasWorldJamming => MapComponent_EWControl.For(parent.Map) != null;
+
     public bool Jams(Thing thing) => Active && thing.HostileTo(Pawn);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -76,8 +79,24 @@ public class CompCicadaJammer : CompJammer, IJamSource
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
+        string ring = "FFF.EW.Jammer.ShowRing".Translate();
         foreach (Gizmo gizmo in base.CompGetGizmosExtra())
         {
+            // The framework's button leads to a ring on the world map, which is only there while the jammer runs
+            if (gizmo is Command_Action button && button.defaultLabel == ring)
+            {
+                if (!HasWorldJamming)
+                {
+                    continue;
+                }
+
+                button.defaultDesc = "DMSDA_WorldRingDesc".Translate(Props.worldRange.ToString("0.#"));
+                if (!Active)
+                {
+                    button.Disable("DMSDA_JammerOff".Translate());
+                }
+            }
+
             yield return gizmo;
         }
 
@@ -101,6 +120,8 @@ public class CompCicadaJammer : CompJammer, IJamSource
 
         yield return toggle;
     }
+
+    public override string CompInspectStringExtra() => HasWorldJamming ? base.CompInspectStringExtra() : null;
 
     public override void PostExposeData()
     {

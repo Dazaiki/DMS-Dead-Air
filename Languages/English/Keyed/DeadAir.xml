@@ -3,6 +3,9 @@
   <!-- The Cicada's jammer switch. {0}: energy in percent, {1}: energy at which it stops -->
   <DMSDA_Jamming>jammer</DMSDA_Jamming>
   <DMSDA_JammingDesc>Transmit on every band. Enemy mechs, automatic turrets, comms and people with bionics are jammed across the whole map. Your own side is not affected.\n\nUses {0}% of its energy per hour, and switches off by itself at {1}.</DMSDA_JammingDesc>
+  <!-- The framework's button for the ring on the world map. {0}: world tiles -->
+  <DMSDA_WorldRingDesc>Go to the world map and show how far the jammer disturbs incoming missiles: {0} tiles.\n\nOn the map it stands on, the jammer always reaches everything.</DMSDA_WorldRingDesc>
+  <DMSDA_JammerOff>The jammer is switched off.</DMSDA_JammerOff>
   <DMSDA_LowEnergy>Not enough energy.</DMSDA_LowEnergy>
 
   <!-- The Cicada's attacks as buttons. {0}: energy in percent or a time, {1}: seconds -->
