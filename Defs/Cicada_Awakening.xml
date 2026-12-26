@@ -11,22 +11,22 @@
 
     <warnings>
       <li>
-        <letterLabel>Something is awake</letterLabel>
-        <letterText>Restarting the HPM project sent a query out on a band nobody has used for centuries. It was only a handshake, a machine asking whether anyone was there.\n\nToday something answered. The reply is one long, rising note from somewhere under the ground, and it has not stopped.</letterText>
+        <letterLabel>An unexpected reply</letterLabel>
+        <letterText>While recovering the HPM project's archives, your researchers sent out a routine status request to its experimental units by accident.\n\nSomething under the ground has replied. The identification code belongs to a unit listed as buried.</letterText>
         <letterDef>NeutralEvent</letterDef>
         <daysUntilNext>4</daysUntilNext>
       </li>
       <li>
-        <letterLabel>Dead channels</letterLabel>
-        <letterText>The note is on every channel now. The comms console picks up nothing else, and it will stay that way for about a day.\n\nWhatever is making it, it is closer than it was.</letterText>
+        <letterLabel>Occupied frequency</letterLabel>
+        <letterText>The transmission has grown much stronger. Your colonists tried other frequencies and found the same signal on every one.\n\nThe comms console will be useless for about a day.</letterText>
         <letterDef>NegativeEvent</letterDef>
         <condition>DMSDA_DeadChannels</condition>
         <conditionHours>24</conditionHours>
         <daysUntilNext>3</daysUntilNext>
       </li>
       <li>
-        <letterLabel>Rising interference</letterLabel>
-        <letterText>It is no longer only the radios. Mechs miss their footing, automatic turrets hesitate, and everyone with an implant can feel it in the metal.\n\nThis should pass in a few hours. It feels like a test. EMP weapons and people without bionics may be worth having ready.</letterText>
+        <letterLabel>Signal interference</letterLabel>
+        <letterText>Your mechs are receiving conflicting instructions. Automatic turrets struggle to track their targets, and colonists with bionics feel it too.\n\nThe interference should pass in about six hours. Its source is getting closer to your colony.</letterText>
         <letterDef>ThreatSmall</letterDef>
         <condition>DMSDA_FaintInterference</condition>
         <conditionHours>6</conditionHours>

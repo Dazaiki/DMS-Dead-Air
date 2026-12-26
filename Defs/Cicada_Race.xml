@@ -86,13 +86,7 @@
   <ThingDef ParentName="BaseAutomatroidRace">
     <defName>DMSDA_Mech_Cicada</defName>
     <label>Cicada</label>
-    <description>An ultra-heavy electronic warfare automatroid, the fifth design of the HPM project. Thrusters throw it from one side of the battlefield to the other faster than most guns can follow.
-
-The great disc on its back transmits on every band at once. Across the whole map, hostile mechs stumble, automatic turrets cut out, comms go dead, and bionic implants turn against the people who carry them. The small disc on its arm projects a pulse shield over itself and anything standing close. Three canisters hold homing 70 mm rockets, and racks of lighter ones for everything else.
-
-EMP brings the shield down. Stunning or downing the Cicada stops the jamming.
-
-Its file in the HPM archive ends with a burial order and a depth. The name of whoever signed it has been cut out.</description>
+    <description>The observer unit of the HPM project. The great disc on the back of the HPM-5 "Cicada" was built to receive. A normal cascade network lets other mechs share the senses of the one running it. The Cicada was an experiment in the other direction: it took in the senses of every HPM unit nearby and recorded what they went through when their Dead Man's Switch was triggered.\n\nAt full power the disc also transmits, which jams hostile mechs, automatic turrets, comms and bionics across the whole map. The small disc on its arm shields the Cicada and anything close to it, and its canisters hold homing rockets. Stunning or downing it stops the jamming.\n\nThe Colonial Fleet has never cataloged this unit. The project's own archive lists it as buried, and the name on the order has been cut out.</description>
 
     <statBases>
       <BandwidthCost>8</BandwidthCost>

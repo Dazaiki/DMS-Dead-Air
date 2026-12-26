@@ -28,7 +28,7 @@
   <HediffDef>
     <defName>DMSDA_JammedMech</defName>
     <label>jammed</label>
-    <description>Noise on every band. The sensors return ghosts and the limbs answer late. It clears a few seconds after the source goes quiet.</description>
+    <description>The receiver takes in more signals than the control system can sort out. Movement and aim suffer until a few seconds after the source goes quiet.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.65, 0.85)</defaultLabelColor>
     <isBad>true</isBad>
@@ -92,7 +92,7 @@
   <HediffDef>
     <defName>DMSDA_JammedBionics</defName>
     <label>bionics jammed</label>
-    <description>Every implant picks up the same noise and passes it on to the nerves. The more bionic parts a person has, the worse it gets. Archotech parts do not seem to notice.</description>
+    <description>Every implant picks up the signal and passes it on to the nerves. The more bionic parts a person has, the worse it gets. Archotech parts are not affected.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.65, 0.85)</defaultLabelColor>
     <isBad>true</isBad>
@@ -217,7 +217,7 @@
     <defName>DMSDA_DeadChannels</defName>
     <conditionClass>DeadAir.GameCondition_Interference</conditionClass>
     <label>dead channels</label>
-    <description>One long note is drowning out every channel. The comms console cannot reach anyone.</description>
+    <description>The same signal is on every channel. The comms console cannot reach anyone.</description>
     <endMessage>The channels are clear again.</endMessage>
     <canBePermanent>false</canBePermanent>
 
@@ -233,7 +233,7 @@
     <defName>DMSDA_FaintInterference</defName>
     <conditionClass>DeadAir.GameCondition_Interference</conditionClass>
     <label>rising interference</label>
-    <description>The noise is getting into anything with a circuit. Mechs, automatic turrets and people with bionics are weakly jammed.</description>
+    <description>The signal is getting into anything electronic. Mechs, automatic turrets and people with bionics are weakly jammed.</description>
     <endMessage>The interference has faded.</endMessage>
     <canBePermanent>false</canBePermanent>
 

@@ -6,9 +6,7 @@
   <ThingDef ParentName="DMS_AutomatroidGun">
     <defName>DMSDA_Gun_QuietWord</defName>
     <label>Quiet Word</label>
-    <description>A rifle built around a Cicada's resonator, with the disc sunk into the body where a scope would sit. Each slow bolt ends in a pulse that reaches five cells. Shields drop, mechs and automatic turrets freeze for up to ten seconds, and everything electronic stays jammed for about eight. People feel every implant they carry turn against them.
-
-The pulse goes through walls and does not know friend from foe. The bolt itself barely scratches metal, and a living body without implants will not notice it.</description>
+    <description>A jammer rifle with a small transmitter built around a Cicada's resonator.\n\nEach bolt ends in a pulse that reaches five cells. It drops shields, stuns mechs and automatic turrets, and jams bionics. The pulse goes through walls and hits your own side as well.</description>
     <techLevel>Spacer</techLevel>
     <generateCommonality>0</generateCommonality>
     <tradeability>Sellable</tradeability>
@@ -204,7 +202,7 @@ The pulse goes through walls and does not know friend from foe. The bolt itself 
   <ThingDef ParentName="DMS_AutomatroidHeavyGun">
     <defName>DMSDA_Gun_LoneVerdict</defName>
     <label>Lone Verdict</label>
-    <description>One barrel of a Twin Verdict, cut from its mount and fitted with a carrying frame. It fires the same 90 mm shells, one at a time. The recoil is far too much for a colonist. It was made for the largest automatroids.</description>
+    <description>One 90 mm barrel of the Twin Verdict on a reinforced carrying frame.\n\nAn early proposal called for an infantry version. The recoil assembly alone ended up heavier than the whole weapon was allowed to be.\n\nOnly the largest automatroids can carry it.</description>
     <techLevel>Industrial</techLevel>
     <generateCommonality>0</generateCommonality>
     <tradeability>Sellable</tradeability>

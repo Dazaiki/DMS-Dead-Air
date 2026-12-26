@@ -3,36 +3,34 @@
   <name>Dead Man's Switch - Dead Air</name>
   <author>Dazaiki</author>
   <packageId>dazaiki.dmsdeadair</packageId>
-  <description>Restarting the HPM project sent a query out on a band nobody has used for centuries. Something answered.
+  <description>Centuries ago, the HPM project finished its fifth machine, and then left it to rust. The archive still holds the burial order, and at what depth it was buried. The name of whoever signed it has been cut out however.
 
-Dead Air adds a jamming boss to The Dead Man's Switch and Synthriada, and lets you build your own once you have beaten it.
+Restarting the project sent a query out on a band nobody has used since, and something picked up on that band and is now headed to the source.
 
-HPM-5 "CICADA"
-A hovering ultra-heavy boss. While it is awake, your mechs, automatic turrets, comms and bionic colonists are jammed across the whole map. A pulse shield covers it and its escort. Finish "Restart HPM" and the warnings begin a few days later. Study the resonator it drops to gestate a Cicada that jams your enemies instead.
+Dead Air is an unofficial addon for DMS2 and Synthriada, built around a single mech boss, the HPM-5 Cicada. It is my take on EWAR (Electronic Warfare), as it is an unexplored niche within the DMS universe, and I felt like it could've been expanded on.
 
-TWIN VERDICT
-A heavy turret with two 90 mm autocannons, and two homing rockets you fire by hand.
+After researching "Restart HPM", the Cicada will arrive at your colony in about two weeks. Defeating it drops its core, a resonator. After studying it and finishing the "Dead air" research, you can:
+- Craft the Quiet Word, a gun which plays with the jamming system in the mod.
+- Make your own Cicada, with most of its features from the boss version. This also needs the "Heavy Automatroid" research.
+- Make a beacon to call another Cicada, with a harder escort each time and at max two Cicadas at once.
 
-QUIET WORD
-A jammer rifle for colonists and mechs. Each bolt ends in a pulse that drops shields, freezes mechs and automatic turrets, and jams bionics. It does not spare your own side.
-
-LONE VERDICT
-A single 90 mm barrel for the largest automatroids to carry.
-
-CICADA BEACON
-Calls another Cicada, with a bigger escort each time.
+"Restart HPM" also unlocks the Twin Verdict, a heavy auto-turret, and the Lone Verdict, a single barrel of it that only the largest automatroids can carry.
 
 REQUIREMENTS
 Biotech, Harmony, Fortified Features Framework, The Dead Man's Switch II and Synthriada. Combat Extended is supported but not required.
 
 MADE WITH AI
-The code, the texts and the scripts that draw the textures were written with Claude under my direction. No image generator was used for the textures.
+The code is almost entirely written with AI (Claude in this case), and so are the scripts that draw the textures and most of the text inside the mod, but despite that, the idea and concept all come from me, and I also go and thoroughly test the mechanics and numbers for bugs.
 
 CREDITS
-AOBA for The Dead Man's Switch and the Fortified Features Framework. Cephalopod and the Synthriada team for Synthriada. This is an unofficial addon. Its look follows their style, its own textures were drawn for this mod, and a few of their textures and sounds are used from the required mods.
+Thank you to the following:
+- AOBA for The Dead Man's Switch mod and the Fortified Features Framework. The mod borrows its themes and setting around the DMS universe.
+- Cephalopod and the Synthriada team for Synthriada. The textures of the mod borrow inspiration from their mechs and turrets.
+- Tynan Sylvester for RimWorld and his continued support for the game.
+A few textures and sounds are used directly from the required mods.
 
 Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
-  <modVersion>1.2.0</modVersion>
+  <modVersion>1.2.1</modVersion>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>

@@ -6,9 +6,7 @@
     <uiOrder>3070</uiOrder>
     <label>Twin Verdict</label>
     <designatorDropdown>DMS_Turrets</designatorDropdown>
-    <description>Two 90 mm autocannons on one heavy mount, built to stop ultra-heavy mechs. Both barrels fire together, then stay quiet for several seconds while the next pair of shells is loaded. It cannot hit anything that gets close, so keep smaller guns beside it.
-
-Two homing rockets sit on its flank. They fire only when you give the order, and take a minute to reload.</description>
+    <description>A heavy turret built to stop heavily armored automatroids. Its two 90 mm autocannons fire in quick succession at the same target.\n\nIt cannot hit anything close to it. It also carries two homing rockets, which fire only on your order.</description>
     <techLevel>Industrial</techLevel>
 
     <graphicData>

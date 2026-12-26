@@ -176,7 +176,7 @@
   <ThingDef>
     <defName>DMSDA_SignalGhost</defName>
     <label>false signal</label>
-    <description>An echo of the Cicada that is not really there. Nobody can tell the difference. One hit and it is gone.</description>
+    <description>A false signal that passes for the Cicada itself. One hit and it is gone.</description>
     <category>Building</category>
     <thingClass>DeadAir.SignalGhost</thingClass>
     <tickerType>Normal</tickerType>
@@ -212,7 +212,7 @@
   <HediffDef>
     <defName>DMSDA_RingingEars</defName>
     <label>ringing ears</label>
-    <description>The noise has stopped, but the ears have not noticed. Hearing comes back over about a day.</description>
+    <description>The howl is over, but the ears are still ringing. Hearing comes back over about a day.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.65, 0.85)</defaultLabelColor>
     <isBad>true</isBad>

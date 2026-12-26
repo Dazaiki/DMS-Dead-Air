@@ -12,7 +12,7 @@
     <boss>DMSDA_Boss_Cicada</boss>
     <quest>DMSDA_CicadaArrival</quest>
     <repeatWaveStartIndex>3</repeatWaveStartIndex>
-    <leaderDescription>The {LEADERKIND_label} jams the whole map: mechs, automatic turrets, comms and anyone with bionics. A pulse shield covers it and whatever stays close. It does not stay in one place, and it gets louder the more it is hurt. EMP brings the shield down. Colonists without implants do not feel the jamming.</leaderDescription>
+    <leaderDescription>The {LEADERKIND_label} jams mechs, automatic turrets, comms and anyone with bionics across the whole map. Its shield covers itself and whatever stays close. It rarely stays in one place, and it gets louder as it takes damage.</leaderDescription>
 
     <waves>
       <li>
@@ -91,9 +91,9 @@
     <root Class="DMS.QuestNode_Root_BossgroupFactionExposed">
       <factionDef>DMS_Legacy</factionDef>
       <LetterLabelBossgroupSummoned>The signal is moving</LetterLabelBossgroupSummoned>
-      <LetterBossgroupSummoned>The source of the noise has left the ground. It is coming here, and it is not alone.\n\nIt will jam mechs, automatic turrets and bionics across the whole map. EMP shuts down its shield.</LetterBossgroupSummoned>
+      <LetterBossgroupSummoned>Something has come out of the ground and is heading for your colony. Several other machines are moving with it.\n\nIt will jam mechs, automatic turrets and bionics across the whole map.</LetterBossgroupSummoned>
       <LetterLabelBossgroupArrived>{BOSSLABEL}</LetterLabelBossgroupArrived>
-      <LetterBossgroupArrived>Every channel goes white at once.\n\n{LEADERDESC}\n\nIt arrives with:\n{WAVEDESC}</LetterBossgroupArrived>
+      <LetterBossgroupArrived>The same signal fills every channel at once.\n\n{LEADERDESC}\n\nIt arrives with:\n{WAVEDESC}</LetterBossgroupArrived>
       <AlertBossgroupIncoming>{BOSSLABEL} approaching</AlertBossgroupIncoming>
       <AlertBossgroupIncomingDesc>A {BOSSLABEL} is on its way here with its escort.</AlertBossgroupIncomingDesc>
     </root>
@@ -103,7 +103,7 @@
   <ThingDef ParentName="DMSSR_Resource">
     <defName>DMSDA_Resonator</defName>
     <label>dead-air resonator</label>
-    <description>The core of a Cicada's great disc, torn loose with its cables still attached. Nobody can find a power source in it, and it has not stopped humming. People with implants prefer not to stand next to it.\n\nStudy it to unlock the Dead air research. After that, each Cicada you gestate and each Quiet Word you make uses up one resonator.</description>
+    <description>A mass of tightly wound embryte fibers from the center of a Cicada's receiver. It still hums, even cut off from the rest of the machine.\n\nStudy it to unlock the Dead air research. Each Cicada you gestate and each Quiet Word you make uses up one resonator.\n\n&lt;i&gt;"The specimen keeps repeating signals from the experiment. Some of them are ███ years older than the specimen."&lt;/i&gt;</description>
     <stackLimit>10</stackLimit>
     <useHitPoints>false</useHitPoints><!-- the shells that kill the Cicada must not destroy it -->
     <graphicData>
@@ -149,7 +149,7 @@
   <ResearchProjectDef>
     <defName>DMSDA_DeadAir</defName>
     <label>Dead air</label>
-    <description>Work out what the resonator is transmitting, and learn to transmit it yourself.\n\nUnlocks the HPM-5 "Cicada", the Quiet Word jammer rifle, and a beacon that calls another Cicada.\n\n&lt;i&gt;"We logged forty years of silence on that band. Then someone noticed that the silence had a carrier wave."&lt;/i&gt;</description>
+    <description>Unlocks the HPM-5 Cicada, the Quiet Word jammer rifle and the Cicada beacon.\n\n&lt;i&gt;"Unit 5 receives the senses of every HPM unit in range. Disconnecting it would destroy the consciousness backups of all ████ units still attached, so it cannot be scrapped. Bury it at a depth of ███ meters with its receiver ████████.\n\nApproved by ████████."&lt;/i&gt;</description>
     <baseCost>0</baseCost>
     <techLevel>Spacer</techLevel>
 
@@ -259,7 +259,7 @@
     <defName>DMSDA_CicadaBeacon</defName>
     <uiOrder>6010</uiOrder>
     <label>Cicada beacon</label>
-    <description>A Cicada's disc on a mast, tuned to the band the others still listen on. Switch it on and a sleeping Cicada will come to see who is calling. It attacks your colony, and its escort grows each time.\n\nThe call burns out the transmitter, so a beacon works only once. A destroyed Cicada leaves a resonator behind.</description>
+    <description>A transmitter that uses identification codes from the HPM archives. It asks another Cicada to report to your colony.\n\nIt burns out after one use. The escort grows with every call, and in the end two Cicadas come at once.\n\n&lt;i&gt;"Requests from an installation previously declared lost are to be answered with a recovery detachment."&lt;/i&gt;</description>
 
     <descriptionHyperlinks>
       <ThingDef>DMSDA_Mech_Cicada</ThingDef>
