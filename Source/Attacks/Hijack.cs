@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -54,6 +55,8 @@ public class StolenTurrets(Map owner) : MapComponent(owner)
 
     public void ReleaseFrom(Pawn thief) => Release(all.FindAll(theft => theft.Thief == thief));
 
+    public void Release(Thing turret) => Release(all.FindAll(theft => theft.Turret == turret));
+
     public override void MapComponentTick()
     {
         if (all.Count > 0 && GenTicks.TicksGame % Interval == 0)
@@ -66,7 +69,7 @@ public class StolenTurrets(Map owner) : MapComponent(owner)
     {
         foreach (StolenTurret theft in thefts)
         {
-            theft.GiveBack(map);
+            theft.GiveBack();
             all.Remove(theft);
         }
     }
@@ -75,6 +78,22 @@ public class StolenTurrets(Map owner) : MapComponent(owner)
     {
         Scribe_Collections.Look(ref all, "stolenTurrets", LookMode.Deep);
         all ??= new List<StolenTurret>();
+    }
+}
+
+/// <summary>
+/// Shot down while stolen: the game plans a new one only for what belongs to the player. So it is the player's again
+/// right before the game decides, which also knows whether it was shot down or removed.
+/// </summary>
+[HarmonyPatch(typeof(ThingUtility), nameof(ThingUtility.CheckAutoRebuildOnDestroyed))]
+public static class Patch_StolenTurretRebuild
+{
+    public static void Prefix(Thing thing, Map map)
+    {
+        if (thing is Building_Turret)
+        {
+            MapPart<StolenTurrets>.Of(map).Release(thing);
+        }
     }
 }
 
@@ -113,7 +132,7 @@ public class StolenTurret : IExposable
         ChangeSides(thief.Faction);
     }
 
-    public void GiveBack(Map map)
+    public void GiveBack()
     {
         WarningCircle.Clear(circle);
         if (turret is { Destroyed: false })
@@ -124,11 +143,9 @@ public class StolenTurret : IExposable
                 Turrets.HoldFire(turret);
             }
         }
-        else if (turret is { HitPoints: <= 0 })
+        else
         {
-            // Shot down while stolen: the game plans a new one only for what belonged to the player
-            turret.SetFactionDirect(owner);
-            ThingUtility.CheckAutoRebuildOnDestroyed(turret, DestroyMode.KillFinalize, map, turret.def);
+            turret?.SetFactionDirect(owner);
         }
     }
 

@@ -269,15 +269,15 @@
     <graphicData>
       <texPath>Things/Building/CicadaBeacon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3.8,3.8)</drawSize>
-      <drawOffset>(0,0,0.25)</drawOffset>
+      <drawSize>(2.694737,2.694737)</drawSize>
+      <drawOffset>(0,0,0.05)</drawOffset>
       <shadowData>
-        <volume>(2.6, 0.75, 0.8)</volume>
-        <offset>(0, 0, -1)</offset>
+        <volume>(1.8, 0.75, 0.8)</volume>
+        <offset>(0, 0, -0.55)</offset>
       </shadowData>
     </graphicData>
 
-    <size>(3,3)</size>
+    <size>(2,2)</size>
 
     <costList>
       <Steel>100</Steel>

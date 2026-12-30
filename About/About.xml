@@ -20,17 +20,17 @@ REQUIREMENTS
 Biotech, Harmony, Fortified Features Framework, The Dead Man's Switch II and Synthriada. Combat Extended is supported but not required.
 
 MADE WITH AI
-The code is almost entirely written with AI (Claude in this case), and so are the scripts that draw the textures and most of the text inside the mod, but despite that, the idea and concept all come from me, and I also go and thoroughly test the mechanics and numbers for bugs.
+The code is almost entirely written with AI (Claude in this case), and so is most of the text inside the mod (minus the recent lore update). All custom textures were created using AI-written Python scripts that draw the artwork. No AI image generator was used to produce them. Despite that, the idea and concept all come from me, and I also go and thoroughly test the mechanics and numbers for bugs.
 
 CREDITS
 Thank you to the following:
 - AOBA for The Dead Man's Switch mod and the Fortified Features Framework. The mod borrows its themes and setting around the DMS universe.
-- Cephalopod and the Synthriada team for Synthriada. The textures of the mod borrow inspiration from their mechs and turrets.
+- Cephalopod and the Synthriada team for Synthriada. The textures of the mod borrow inspiration from their mechs and turrets as well as adopting the setting of the HPM Project lore of the mod.
 - Tynan Sylvester for RimWorld and his continued support for the game.
 A few textures and sounds are used directly from the required mods.
 
 Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon.</description>
-  <modVersion>1.2.1</modVersion>
+  <modVersion>1.2.2</modVersion>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>

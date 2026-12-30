@@ -19,10 +19,25 @@ public class CompRocketRack : CompTurretGun
     /// <summary>Replaces the base game's version, which looks for targets.</summary>
     public override void CompTick()
     {
+        if (Firing && WhyDead() != null)
+        {
+            CancelVolley();
+        }
+
         AttackVerb.VerbTick();
         if (!Firing && Reloading)
         {
             burstCooldownTicksLeft--;
+        }
+    }
+
+    /// <summary>Rockets that have not left yet stay where they are. Then it reloads, as after a full volley.</summary>
+    public void CancelVolley()
+    {
+        if (Firing)
+        {
+            Turrets.StopBurst(AttackVerb);
+            AttackVerb.castCompleteCallback();
         }
     }
 
@@ -73,21 +88,13 @@ public class CompRocketRack : CompTurretGun
         yield return fire;
     }
 
+    /// <summary>Why the turret can do nothing at all. Null if it can.</summary>
+    private string WhyDead() =>
+        !Powered ? "NoPower".Translate().ToString() : KnockOuts.IsShutDown(parent) ? "DMSDA_TurretCutOut".Translate().ToString() : null;
+
     /// <summary>Why it cannot fire right now. Null if it can.</summary>
-    private string WhyNot()
-    {
-        if (!Powered)
-        {
-            return "NoPower".Translate();
-        }
-
-        if (KnockOuts.IsShutDown(parent))
-        {
-            return "DMSDA_TurretCutOut".Translate();
-        }
-
-        return Firing || Reloading ? "DMSDA_Reloading".Translate(burstCooldownTicksLeft.ToStringSecondsFromTicks()).ToString() : null;
-    }
+    private string WhyNot() =>
+        WhyDead() ?? (Firing || Reloading ? "DMSDA_Reloading".Translate(burstCooldownTicksLeft.ToStringSecondsFromTicks()).ToString() : null);
 
     /// <summary>Asked again at the click: while the player was aiming, the turret can have been stolen or knocked out.</summary>
     private bool CanFireAt(LocalTargetInfo target) =>

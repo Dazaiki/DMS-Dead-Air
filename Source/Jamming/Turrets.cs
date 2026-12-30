@@ -35,15 +35,20 @@ public static class Turrets
         }
     }
 
-    /// <summary>For one that has changed sides. It would finish its burst, or the player's order, at whoever is a friend now.</summary>
+    /// <summary>For one that has changed sides. It would finish its burst, its rockets or the player's order, at whoever is a friend now.</summary>
     public static void StartOver(Building_Turret turret)
     {
         turret.OrderAttack(LocalTargetInfo.Invalid);
-        Verb verb = turret.AttackVerb;
-        Action pauseAfterBurst = verb.castCompleteCallback;
-        verb.Reset(); // also forgets that call, and without it the turret never pauses again
-        verb.castCompleteCallback = pauseAfterBurst;
+        StopBurst(turret.AttackVerb);
+        turret.GetComp<CompRocketRack>()?.CancelVolley();
         ForgetTarget(turret);
+    }
+
+    public static void StopBurst(Verb verb)
+    {
+        Action pauseAfterBurst = verb.castCompleteCallback;
+        verb.Reset(); // also forgets that call, and without it the gun never pauses again
+        verb.castCompleteCallback = pauseAfterBurst;
     }
 
     /// <summary>The player's order not to shoot. The game drops it as soon as a turret is not the player's.</summary>

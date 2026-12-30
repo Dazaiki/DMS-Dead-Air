@@ -6,7 +6,7 @@
   <ThingDef ParentName="DMS_AutomatroidGun">
     <defName>DMSDA_Gun_QuietWord</defName>
     <label>Quiet Word</label>
-    <description>A jammer rifle with a small transmitter built around a Cicada's resonator.\n\nEach bolt ends in a pulse that reaches five cells. It drops shields, stuns mechs and automatic turrets, and jams bionics. The pulse goes through walls and hits your own side as well.</description>
+    <description>A jammer rifle with a small transmitter built around a Cicada's resonator.\n\nEach bolt ends in a pulse that reaches five cells. It drops shields, stuns mechs and most automatic turrets, and jams bionics. The pulse goes through walls and hits your own side as well.</description>
     <techLevel>Spacer</techLevel>
     <generateCommonality>0</generateCommonality>
     <tradeability>Sellable</tradeability>
